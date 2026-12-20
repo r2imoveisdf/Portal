@@ -34,7 +34,11 @@ Saída: revista em `revista/<slug>/`, kit em `kit/<slug>/`, publicados em https:
    - Dependências: `pip install pillow playwright --break-system-packages` se faltar; Chrome em `/usr/bin/google-chrome`; `ffmpeg`.
 7. **Conferir** (obrigatório antes de publicar): abrir as capturas de 2 cards, 1 story e as 5 páginas da revista (screenshot 390×844 com Playwright). Conferir preço, nome do corretor, ausência de andar/unidade e marca d'água.
 8. **Publicar:** registrar em `ferramentas/pedidos.json` `{ "id": <id do envio>, "slug": ..., "data": ..., "status": "enviado" }` (sem nome/e-mail de ninguém), `git add`, `git commit`, `git push`. Aguardar ~2 min e confirmar que `https://portal.r2imoveisdf.com.br/revista/<slug>/` abre.
-9. **E-mail ao corretor** (Gmail `send_message`, `htmlBody`), para o e-mail do formulário, **cc robertsilva.advocacia@gmail.com**, assunto `Revista e kit prontos · <Nome do imóvel>`, com: link da revista, link do kit, aviso "envie o link da revista ao cliente pelo WhatsApp", e o PDF da revista anexado (anexo por referência `sha256:<hash>:<caminho>`). Assinatura: "Portal R2 Imóveis". Se algo da conferência falhar ou o e-mail do formulário for inválido: em vez de enviar, criar rascunho para robertsilva.advocacia@gmail.com descrevendo o problema.
+9. **E-mail ao corretor** (Gmail `send_message`, `htmlBody`), para o e-mail do formulário, **cc robertsilva.advocacia@gmail.com**, assunto `Revista e kit prontos · <Nome do imóvel>`, com: link da revista, link do kit, aviso "envie o link da revista ao cliente pelo WhatsApp", e o PDF da revista anexado (anexo por referência `sha256:<hash>:<caminho>`). Assinatura: "Portal R2 Imóveis". Incluir no fim o **link pessoal do corretor**, que salva os dados dele no aparelho e faz os próximos pedidos abrirem preenchidos: `https://portal.r2imoveisdf.com.br/?nome=<nome>&creci=<creci>&whats=<só dígitos>&email=<email>` (valores com encodeURIComponent), com o texto "Salve este link: abrindo o portal por ele, seus dados já vão preenchidos nos próximos pedidos (avaliação e revista)." Se algo da conferência falhar ou o e-mail do formulário for inválido: em vez de enviar, criar rascunho para robertsilva.advocacia@gmail.com descrevendo o problema.
+
+## Campos dos formulários (para links pré-preenchidos)
+- Revista (263536380614054): `nomeCompleto`, `textbox` (CRECI), `phone` (só dígitos), `email`.
+- Avaliação (263513003722041): `nomeDo`, `email2`, `phone`.
 
 ## Modelo do aviso (link que não é da R2)
 Assunto: `Pedido de revista · link não aceito`
