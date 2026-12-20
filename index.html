@@ -31,12 +31,28 @@ p.step{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--
 .meus input:focus{outline:2px solid #c9a24a;outline-offset:1px}
 .meus button{font:600 15px Montserrat,system-ui,sans-serif;min-height:44px;border-radius:10px;border:0;cursor:pointer;background:#c9a24a;color:#0e2340;padding:0 16px}
 #m-edit{background:transparent;color:#c9a24a;border:1px solid #c9a24a;min-height:36px;font-size:13px}
+@media (min-width:960px){
+main{width:min(1180px,100%);padding:64px 40px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:64px;align-items:start}
+.lado{position:sticky;top:40px}
+h1{font-size:56px}
+.acoes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px;padding-top:6px}
+.grupo{display:flex;flex-direction:column}
+.grupo:not(.larga) a.card{flex:1;flex-direction:column;align-items:flex-start;padding:26px;min-height:210px}
+.grupo:not(.larga) a.card b{font-size:20px;margin:6px 0 6px}
+.grupo:not(.larga) a.card span{font-size:14px}
+.grupo:not(.larga) a.card i{width:52px;height:52px;font-size:24px}
+a.card{transition:transform .15s,box-shadow .15s}a.card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.larga{grid-column:1/-1}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+p.step:first-child{margin-top:0}
+}
 footer{margin-top:auto;padding:22px;font-size:12px;color:#7f93ad;text-align:center}
 footer a{color:inherit}
 </style>
 </head>
 <body>
 <main>
+<div class="lado">
 <img class="logo" src="logo.jpg" alt="R2 Imóveis">
 <h1>Portal R2 Imóveis</h1>
 <p class="sub">Ferramentas para os corretores da R2.</p>
@@ -52,15 +68,22 @@ footer a{color:inherit}
 <p class="mini">Ficam salvos só neste aparelho. Em outro celular ou computador, preencha de novo ou use o link pessoal que chega no seu e-mail.</p>
 </form>
 </section>
-<p class="step">1 · Antes da captação</p>
+</div>
+<div class="acoes">
+<div class="grupo"><p class="step">1 · Antes da captação</p>
 <a class="card" id="lk-aval" href="https://form.jotform.com/263513003722041"><i>◆</i><div><b>Pedir avaliação</b><span>Diagnóstico de Valor em PDF no seu e-mail, para conquistar o proprietário.</span></div></a>
-<p class="step">2 · Imóvel captado e anunciado pela R2</p>
+</div>
+<div class="grupo"><p class="step">2 · Imóvel anunciado pela R2</p>
 <a class="card" id="lk-rev" href="https://form.jotform.com/263536380614054"><i>▤</i><div><b>Pedir revista e kit de redes sociais</b><span>Cole o link do anúncio da R2 (site ou WImóveis) e receba no e-mail a revista e o kit: carrossel, post, stories, reels e legendas.</span></div></a>
-<p class="step">Exemplos prontos</p>
+</div>
+<div class="grupo larga"><p class="step">Exemplos prontos</p><div class="duas">
 <a class="card ex" href="revista/quattro-mirante/"><i>◇</i><div><b>Revista · Quattro Mirante</b><span>Veja como o cliente recebe.</span></div></a>
 <a class="card ex" href="kit/quattro-mirante/"><i>◇</i><div><b>Kit de redes sociais · Quattro Mirante</b><span>Veja o que o corretor recebe.</span></div></a>
-<p class="step">Em breve</p>
+</div></div>
+<div class="grupo larga"><p class="step">Em breve</p>
 <a class="card off" href="#"><i>✦</i><div><b>Editor de fotos</b><span>Melhorar luz, cor e enquadramento das fotos do corretor.</span></div></a>
+</div>
+</div>
 </main>
 <footer>R2 Imóveis · CRECI 28126 · DF Century Plaza, sala 603B, Águas Claras/DF · (61) 98345-0900 · <a href="https://www.r2imoveisdf.com.br">r2imoveisdf.com.br</a></footer>
 <script>
