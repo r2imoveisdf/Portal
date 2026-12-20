@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="Revista digital curta de um apartamento à venda, em cinco páginas para folhear no celular: capa com foto, o imóvel com destaques e ficha técnica, galerias da área social e da área íntima, e o lazer do condomínio com o valor e o contato do corretor por WhatsApp. Visual editorial em azul-marinho, creme e dourado.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESC}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0e2340;--gold:#c9a24a;--cream:#f6f1e7;--ink:#1b2a41;--mut:#6b7a90;--line:#e4dccb}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0a1830;color:var(--ink);font:15px/1.55 Montserrat,system-ui,sans-serif;overflow:hidden}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.05}
+img{display:block;width:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+#rev{height:100svh;max-width:520px;margin:auto;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;background:var(--cream);box-shadow:0 0 60px rgba(0,0,0,.5)}
+#rev::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;overflow-x:hidden;overflow-y:auto;padding:28px 24px 96px}
+.dark{background:var(--navy);color:#fff}
+.kick{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+.pg h2{font-size:36px;margin-bottom:14px}
+.num{position:absolute;top:22px;right:22px;font-size:11px;letter-spacing:.15em;color:var(--mut)}
+.pend{border-bottom:1px dashed var(--gold);color:#9a7a2e}
+.shot{border-radius:12px;aspect-ratio:3/2;cursor:zoom-in;background:#ddd}
+</style>
+
+<main id="rev" aria-label="Revista do imóvel">
+<style>
+.cover{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.cover>img{position:absolute;inset:0;height:100%;object-position:58% center}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,48,.55) 0,rgba(10,24,48,0) 22%,rgba(10,24,48,.15) 34%,rgba(10,24,48,.88) 58%,rgba(10,24,48,.96) 100%)}
+.cover .top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:20px 22px}
+.cover .top img{width:104px;height:104px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(201,162,74,.5)}
+.cover .tag{border:1px solid var(--gold);color:var(--gold);background:rgba(10,24,48,.5);font-size:10px;letter-spacing:.2em;padding:5px 12px;border-radius:20px}
+.cover .txt{position:relative;z-index:2;margin-top:auto;padding:0 24px 104px}
+.cover h1{font-size:52px;margin:4px 0 12px}
+.cover .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.cover .meta span{font-size:12.5px;padding:5px 11px;border:1px solid rgba(255,255,255,.35);border-radius:20px;color:#e6ecf5}
+.cover .price{font-family:"Cormorant Garamond",serif;font-size:38px;color:var(--gold);line-height:1}
+.cover .hint{font-size:11.5px;color:#a9b8cc;margin-top:12px;letter-spacing:.05em}
+</style>
+<style>
+.hl{list-style:none;padding:0;margin:0 0 18px}
+.hl li{padding:11px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px 1fr;gap:10px}
+.hl b{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--gold);line-height:1}
+.hl strong{display:block;font-size:14.5px}
+.hl span{font-size:13px;color:var(--mut)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.ficha{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:470px){.ficha{grid-template-columns:1fr}}
+.ficha div{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.ficha dt,.ficha dd{margin:0}.ficha dt{color:var(--mut)}.ficha dd{font-weight:600;text-align:right}
+h3{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:0 0 4px;font-weight:600}
+</style>
+<style>
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal figure{margin:0}.gal figcaption{font-size:11.5px;color:var(--mut);margin-top:4px}
+.gal .wide{grid-column:1/-1}
+.lead{font-size:14px;color:var(--mut);margin:-4px 0 16px}
+</style>
+<style>
+.aer{border-radius:12px;aspect-ratio:16/9;margin:4px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.chips span{font-size:12px;padding:5px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.22);color:#e6ecf5}
+.val{border-top:1px solid rgba(255,255,255,.15);padding-top:18px}
+.val small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a9b8cc}
+.big{font-family:"Cormorant Garamond",serif;font-size:48px;color:var(--gold);line-height:1;margin:4px 0 4px}
+.sub{font-size:13px;color:#a9b8cc;margin-bottom:8px}
+.broker{display:flex;gap:14px;align-items:center;padding:16px 0 6px;border-top:1px solid rgba(255,255,255,.15);margin-top:14px}
+.broker img{width:56px;height:56px;border-radius:10px}
+.broker strong{font-size:16px;display:block}.broker span{font-size:12.5px;color:#a9b8cc;display:block}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:600;font-size:15px;padding:15px;border-radius:12px;margin-top:10px}
+.wa{background:#25d366;color:#0b2a17}.vis{border:1px solid var(--gold);color:var(--gold)}
+.addr{font-size:11px;line-height:1.5;color:#7f93ad;margin-top:18px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}.addr b{color:#a9b8cc;font-weight:600}.who{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+</style>
+
+<section class="pg dark cover" aria-label="Capa">
+<img id="capa" src="" alt="">
+<div class="top"><img src="logo.jpg" alt="R2 Imóveis"><span class="tag" id="tag">À VENDA</span></div>
+<div class="txt"><div class="kick" id="local"></div><h1 id="nome"></h1><div class="meta" id="meta"></div><div class="price" id="pcapa"></div><div class="hint">Deslize para conhecer →</div></div>
+</section>
+<section class="pg" aria-label="O imóvel"><div class="num"></div>
+<div class="kick">O imóvel</div><h2 id="t2"></h2><ul class="hl" id="hl"></ul><div class="duo" id="duo"></div>
+<h3>Ficha técnica</h3><dl class="ficha" id="ficha"></dl>
+</section>
+<section class="pg" aria-label="Área social" data-sec="social"><div class="num"></div>
+<div class="kick">Área social</div><h2></h2><p class="lead"></p><div class="gal"></div>
+</section>
+<section class="pg" aria-label="Área íntima" data-sec="intima"><div class="num"></div>
+<div class="kick">Área íntima</div><h2></h2><p class="lead"></p><div class="gal"></div>
+</section>
+<section class="pg dark" aria-label="Condomínio e contato"><div class="num"></div>
+<div id="condo"><div class="kick" id="ckick"></div><h2 id="ctit"></h2><img class="aer shot" id="aer" src="" alt=""><div class="chips" id="chips"></div></div>
+<div class="val"><small>Valor de venda</small><div class="big" id="pval"></div><div class="sub" id="custos"></div></div>
+<div class="broker"><img src="logo.jpg" alt="R2 Imóveis"><div><small class="who">Seu corretor</small><strong id="cnome"></strong><span id="ccreci"></span><span id="cwhats"></span></div></div>
+<a class="btn wa" id="bwa" href="#">Chamar no WhatsApp</a>
+<a class="btn vis" id="bvis" href="#">Agendar uma visita</a>
+<p class="addr"><b>R2 Imóveis</b> · CRECI 28126 · DF Century Plaza, sala 603B, Águas Claras/DF<br>Captação: <span id="capt"></span> · <a href="https://www.r2imoveisdf.com.br" style="color:inherit">r2imoveisdf.com.br</a></p>
+</section>
+
+</main>
+
+<style>
+#nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,100%);padding:0 16px;display:flex;align-items:center;justify-content:space-between;z-index:5;pointer-events:none}
+#nav button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(14,35,64,.85);color:#fff;font-size:18px;cursor:pointer}
+#nav button:disabled{opacity:.3}
+#dots{display:flex;gap:7px;pointer-events:auto;background:rgba(14,35,64,.85);padding:10px 12px;border-radius:20px}
+#dots i{width:7px;height:7px;border-radius:50%;background:#8ea3bf;cursor:pointer}#dots i.on{background:var(--gold);width:20px;border-radius:4px}
+#fab{position:fixed;right:max(16px,calc(50% - 244px));bottom:76px;width:52px;height:52px;border-radius:50%;background:#25d366;display:grid;place-items:center;z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#lb{position:fixed;inset:0;background:rgba(5,12,24,.95);z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+#lb.on{display:flex}#lb img{max-width:min(1100px,100%);max-height:80vh;width:auto;object-fit:contain;border-radius:8px}
+#lb p{color:#d6dfec;font-size:13px;margin:10px 0 0}
+#lb .x{position:absolute;top:12px;right:12px}#lb button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer}
+#lb .row{display:flex;gap:12px;margin-top:12px}
+</style>
+<nav id="nav" aria-label="Páginas"><button id="prev" aria-label="Página anterior">←</button><div id="dots"></div><button id="next" aria-label="Próxima página">→</button></nav>
+<a id="fab" href="#" aria-label="Chamar no WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<div id="lb" role="dialog" aria-label="Foto ampliada"><button class="x" id="lbx" aria-label="Fechar">✕</button><img id="lbi" alt=""><p id="lbc"></p><div class="row"><button id="lbp" aria-label="Foto anterior">←</button><button id="lbn" aria-label="Próxima foto">→</button></div></div>
+
+
+<script>
+const D={{DADOS}};
+{
+const $=id=>document.getElementById(id),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR'),fone=d=>`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+const img=f=>'fotos/'+f+'.jpg';
+$('capa').src=img(D.capa);$('capa').alt=D.capa_alt||D.nome;$('tag').textContent=D.finalidade==='Locação'?'PARA ALUGAR':'À VENDA';
+$('local').textContent=D.local;$('nome').textContent=D.nome;$('meta').innerHTML=D.meta.map(m=>`<span>${esc(m)}</span>`).join('');
+$('pcapa').textContent=brl(D.preco)+(D.finalidade==='Locação'?'/mês':'');$('pval').textContent=$('pcapa').textContent;
+$('t2').innerHTML=D.titulo;
+$('hl').innerHTML=D.destaques.map(([b,s,t])=>`<li><b>${esc(b)}</b><div><strong>${esc(s)}</strong><span>${esc(t)}</span></div></li>`).join('');
+$('duo').innerHTML=D.duo.map(([f,a])=>`<img class="shot" src="${img(f)}" alt="${esc(a)}" data-cap="${esc(a)}">`).join('');
+$('ficha').innerHTML=D.ficha.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+for(const s of document.querySelectorAll('[data-sec]')){const g=D[s.dataset.sec];if(!g||!g.fotos.length){s.remove();continue}
+ s.querySelector('h2').innerHTML=g.titulo;s.querySelector('.lead').textContent=g.lead||'';
+ s.querySelector('.gal').innerHTML=g.fotos.map(([f,c,w])=>`<figure class="${w?'wide':''}"><img class="shot" src="${img(f)}" alt="${esc(c)}" data-cap="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}
+if(D.condominio){$('ckick').textContent=D.condominio.kick;$('ctit').innerHTML=D.condominio.titulo;
+ if(D.condominio.foto){$('aer').src=img(D.condominio.foto);$('aer').alt=D.condominio.foto_alt||'';$('aer').dataset.cap=D.condominio.foto_alt||''}else $('aer').remove();
+ $('chips').innerHTML=(D.condominio.itens||[]).map(t=>`<span>${esc(t)}</span>`).join('')}else $('condo').remove();
+$('custos').textContent=D.custos||'';
+const C=D.corretor;$('cnome').textContent=C.nome;$('ccreci').textContent='Corretor · '+C.creci;$('cwhats').textContent='WhatsApp '+fone(C.whats);
+$('capt').textContent=D.captador;
+const pgs=[...document.querySelectorAll('.pg')];pgs.forEach((p,k)=>{const n=p.querySelector('.num');if(n)n.textContent=String(k+1).padStart(2,'0')+' / '+String(pgs.length).padStart(2,'0')});
+const wa=t=>'https://wa.me/55'+C.whats+'?text='+encodeURIComponent(t);
+const base='Olá, '+C.nome.split(' ')[0]+'! Vi a revista do imóvel '+D.nome+' ('+D.resumo+')';
+$('bwa').href=$('fab').href=wa(base+' e gostaria de mais informações.');
+$('bvis').href=wa(base+' e gostaria de agendar uma visita.');
+const rev=document.getElementById('rev'),pages=[...rev.querySelectorAll('.pg')],dots=document.getElementById('dots');
+dots.innerHTML=pages.map((_,k)=>`<i data-k="${k}"></i>`).join('');
+const cur=()=>Math.round(rev.scrollLeft/rev.clientWidth);
+const to=k=>pages[Math.max(0,Math.min(pages.length-1,k))].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});
+const paint=()=>{const c=cur();[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===c));prev.disabled=c===0;next.disabled=c===pages.length-1};
+const prev=document.getElementById('prev'),next=document.getElementById('next');
+prev.onclick=()=>to(cur()-1);next.onclick=()=>to(cur()+1);
+dots.onclick=e=>e.target.dataset.k&&to(+e.target.dataset.k);
+rev.addEventListener('scroll',()=>requestAnimationFrame(paint));paint();
+
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+let shots=[],at=0;
+const show=k=>{at=(k+shots.length)%shots.length;const s=shots[at];lbi.src=s.src;lbi.alt=s.alt;lbc.textContent=s.dataset.cap||s.alt};
+document.addEventListener('click',e=>{if(e.target.classList.contains('shot')){shots=[...document.querySelectorAll('.shot')];show(shots.indexOf(e.target));lb.classList.add('on')}});
+document.getElementById('lbx').onclick=()=>lb.classList.remove('on');
+document.getElementById('lbp').onclick=()=>show(at-1);document.getElementById('lbn').onclick=()=>show(at+1);
+addEventListener('keydown',e=>{const o=lb.classList.contains('on');
+if(e.key==='Escape')lb.classList.remove('on');
+if(e.key==='ArrowRight')o?show(at+1):to(cur()+1);
+if(e.key==='ArrowLeft')o?show(at-1):to(cur()-1)});
+}
+</script>
+<style>
+@page{size:A4;margin:0}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{height:auto;overflow:visible;background:var(--cream)}
+#rev{display:block;height:auto;max-width:none;overflow:visible;box-shadow:none}
+.pg{zoom:1.3;width:calc(210mm / 1.3);height:calc(297mm / 1.3);overflow:hidden;padding:12mm 10mm;break-after:page;page-break-after:always}
+.pg:last-child{break-after:auto;page-break-after:auto}
+.cover{padding:0}.cover .txt{padding:0 10mm 16mm}.cover h1{font-size:60px}.cover .top{padding:10mm}.cover .hint{display:none}
+.num{top:10mm;right:10mm}
+#nav,#fab,#lb{display:none!important}
+.gal{grid-template-columns:repeat(3,1fr);gap:7px}.gal .wide{grid-column:auto}
+.gal figcaption{font-size:10px;margin-top:2px}
+.shot{aspect-ratio:3/2}
+.duo .shot{aspect-ratio:16/10}
+.aer{aspect-ratio:2.5/1;margin-bottom:8px}
+.chips{margin-bottom:12px}.chips span{font-size:11px;padding:3px 9px}
+.big{font-size:42px}.val{padding-top:12px}
+.broker{padding:10px 0 2px;margin-top:8px}
+.btn{padding:9px;margin-top:7px;font-size:14px}.addr{margin-top:8px}
+.gal .shot{aspect-ratio:4/3}
+}
+</style>
+</body>
+</html>
