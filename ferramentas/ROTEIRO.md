@@ -4,11 +4,11 @@ Entrada: pedidos do formulário Jotform **263536380614054** ("Pedir revista do i
 Saída: revista em `revista/<slug>/`, kit em `kit/<slug>/`, publicados em https://portal.r2imoveisdf.com.br, e e-mail ao corretor.
 
 ## Regras fixas (nunca quebrar)
-1. **Só anúncios da R2 Imóveis.** Aceitar link do site `r2imoveisdf.com.br` ou do **WImóveis** em que o anunciante seja **R2 Imóveis** (CRECI 28126). Qualquer outro link: não gerar; enviar ao corretor o aviso educado (modelo abaixo).
+1. **Só anúncios da R2 Imóveis ou da Atalaia.** Aceitar link do site `r2imoveisdf.com.br` ou do **WImóveis** em que o anunciante seja **R2 Imóveis** (CRECI 28126) ou **Atalaia** (Atalaia Assessoria Imobiliária, antiga imobiliária do Robert, CRECI 17.841). Qualquer outro link: não gerar; enviar ao corretor o aviso educado (modelo abaixo). Os materiais saem sempre com a marca e os dados da **R2 Imóveis**, mesmo quando o anúncio é da Atalaia.
 2. **Só dados que o anúncio informa.** O que o anúncio não traz, fica de fora (sem "a confirmar"). Se o anúncio tiver valores divergentes (ex.: condomínio no campo e outro na descrição), usar os **campos estruturados do portal**.
 3. **Nunca publicar andar, número da unidade ou bloco**, mesmo que o anúncio traga.
-4. **Corretor em destaque = quem pediu** (nome, CRECI e WhatsApp do formulário). **Captador no rodapé = Rodrigo Robert, CRECI-DF 21.688 · (61) 98345-0900** (todo anúncio em nome da R2 é captação dele).
-5. **Fotos:** até 24, na ordem do anúncio, com marca d'água R2 (o script aplica). Nada de foto de outra imobiliária.
+4. **Corretor em destaque = quem pediu** (nome, CRECI e WhatsApp do formulário). **Captador no rodapé = Rodrigo Robert, CRECI-DF 21.688 · (61) 98345-0900** (todo anúncio em nome da R2 ou da Atalaia é captação dele).
+5. **Fotos:** até 24, na ordem do anúncio, com marca d'água R2 (o script aplica). Fotos com marca ou nome da Atalaia são permitidas (era a imobiliária do Robert). Nada de foto de outras imobiliárias.
 6. Não inventar características. Destaques e legendas só com o que está no anúncio ou nas fotos.
 7. Nunca enviar e-mail para ninguém além do corretor que pediu (com cópia para rodrigorobert.r2imoveis@gmail.com). Nunca enviar duas vezes o mesmo pedido.
 
@@ -45,4 +45,4 @@ Use `mcp__Jotform__fetch` com o id do envio; as respostas vêm em `metadata.answ
 
 ## Modelo do aviso (link que não é da R2)
 Assunto: `Pedido de revista · link não aceito`
-"Olá, <nome>! Recebemos seu pedido de revista, mas o link enviado não é de um anúncio da R2 Imóveis. A revista e o kit só são gerados a partir de anúncios da R2: no site r2imoveisdf.com.br ou no WImóveis (anunciante R2 Imóveis). Para imóveis do DF Imóveis, use o link do site da R2. É só enviar um novo pedido em portal.r2imoveisdf.com.br. Equipe R2 Imóveis"
+"Olá, <nome>! Recebemos seu pedido de revista, mas o link enviado não é de um anúncio da R2 Imóveis. A revista e o kit só são gerados a partir de anúncios da R2 Imóveis ou da Atalaia: no site r2imoveisdf.com.br ou no WImóveis (anunciante R2 Imóveis ou Atalaia). Para imóveis do DF Imóveis, use o link do site da R2. É só enviar um novo pedido em portal.r2imoveisdf.com.br. Equipe R2 Imóveis"
