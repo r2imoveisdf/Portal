@@ -526,6 +526,26 @@ def main():
         senha = re.sub(r"\s", "", os.environ.get("GMAIL_APP_PASSWORD", ""))
         aviso_actions("Senha de app", f"{len(senha)} caracteres; formato de senha de app: {bool(re.fullmatch(r'[a-z]{16}', senha))}; "
                       f"só ASCII: {senha.isascii()}")
+        import ssl, socket
+        passos = []
+        try:
+            c = ssl.create_default_context().wrap_socket(socket.create_connection(("smtp.gmail.com", 465), 20), server_hostname="smtp.gmail.com")
+            f = c.makefile("rb")
+            def linha(cmd=None):
+                if cmd: c.sendall(cmd + b"\r\n")
+                out = []
+                while True:
+                    l = f.readline().decode(errors="replace").strip(); out.append(l)
+                    if len(l) < 4 or l[3] != "-": break
+                return " / ".join(out)[:300]
+            passos.append("banner: " + linha())
+            passos.append("ehlo: " + linha(b"EHLO portal-r2.local"))
+            usuario = base64.b64encode(f"\0{R2_EMAIL}\0{senha}".encode()).decode().encode()
+            r = linha(b"AUTH PLAIN " + usuario)
+            passos.append("auth: " + r[:3] + (" (aceito)" if r.startswith("235") else " " + r[4:120]))
+        except Exception as e:
+            passos.append(f"falhou: {type(e).__name__} {e}")
+        aviso_actions("SMTP passo a passo", " | ".join(passos))
         try:
             enviar_email(R2_EMAIL, "Teste do robô do portal", "<p>E-mail de teste do robô do Portal R2 Imóveis.</p>", copia_r2=False)
             aviso_actions("E-mail", "enviado")
