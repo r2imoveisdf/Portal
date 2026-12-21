@@ -63,20 +63,21 @@ def foot():
     return f'<div class="foot"><span><b>{c["nome"]}</b> · {c["creci"]}</span><span>R2 Imóveis · CRECI 28126</span></div>'
 
 d = dados
+MY = base.get("marca_y")
 CARDS = {}
 # Carrossel 4:5
 W, H = 1080, 1350
-CARDS["carrossel-01"] = (W, H, f'''<div class="bg" style="background-image:url({foto(d["capa"])});background-position:58% center"></div><div class="shade"></div><img class="wmc" src="{MARCA}" style="--wy:40%">
+CARDS["carrossel-01"] = (W, H, f'''<div class="bg" style="background-image:url({foto(d["capa"])});background-position:58% center"></div><div class="shade"></div><img class="wmc" src="{MARCA}" style="--wy:{int((.22 if MY else .40)*100)}%">
 <img class="logo" src="{MARCA}"><div class="tag">À VENDA</div>
 <div class="txt" style="--b:110px"><div class="kick">{d["local"]}</div><h1>{d["nome"]}</h1>
 <div class="chips"><span>{d["area"]}</span><span>{d["suites"]}</span><span>{d["vagas"]}</span></div></div>{foot()}''')
 for i, (n, n2, kick, tit, itens) in enumerate(d["slides"], start=2):
-    CARDS[f"carrossel-{i:02d}"] = (W, H, f'''<div class="split" style="--ph:760px"><div class="ph" style="background-image:url({foto(n)})"></div><img class="wmc" src="{MARCA}" style="--wy:calc(var(--ph) / 2)">
+    CARDS[f"carrossel-{i:02d}"] = (W, H, f'''<div class="split" style="--ph:760px"><div class="ph" style="background-image:url({foto(n)})"></div><img class="wmc" src="{MARCA}" style="--wy:calc(var(--ph) * {MY or .5})">
 {f'<div class="ph2" style="background-image:url({foto(n2)})"></div>' if n2 is not None else ''}
 <img class="wm" src="{MARCA}"><div class="num">{i:02d} / {len(d["slides"])+3}</div>
 <div class="txt"><div class="kick">{kick}</div><h2>{tit}</h2><ul class="l">{"".join(f"<li>{x}</li>" for x in itens)}</ul></div></div>{foot()}''')
 k = len(d["slides"]) + 2
-CARDS[f"carrossel-{k:02d}"] = (W, H, f'''<div class="split" style="--ph:640px"><div class="ph" style="background-image:url({foto(d["lazer_foto"])})"></div><img class="wmc" src="{MARCA}" style="--wy:calc(var(--ph) / 2)">
+CARDS[f"carrossel-{k:02d}"] = (W, H, f'''<div class="split" style="--ph:640px"><div class="ph" style="background-image:url({foto(d["lazer_foto"])})"></div><img class="wmc" src="{MARCA}" style="--wy:calc(var(--ph) * {MY or .5})">
 <img class="wm" src="{MARCA}"><div class="num">{k:02d} / {k+1}</div>
 <div class="txt" style="--b:130px"><div class="kick">Condomínio</div><h2>Lazer <i>completo</i></h2>
 <div class="chips" style="gap:12px">{"".join(f"<span style='font-size:27px;padding:8px 20px'>{x}</span>" for x in d["lazer"])}</div></div></div>{foot()}''')
@@ -90,7 +91,7 @@ CARDS[f"carrossel-{k:02d}"] = (W, H, f'''<img class="brand" src="{MARCA}"><div c
 <div class="small" style="margin-top:14px;color:#c9a24a">@r2i.moveis · www.r2imoveisdf.com.br</div></div>{foot()}''')
 
 # Post quadrado
-CARDS["post-1080x1080"] = (1080, 1080, f'''<div class="bg" style="background-image:url({foto(d["post"])})"></div><div class="shade"></div><img class="wmc" src="{MARCA}" style="--wy:40%">
+CARDS["post-1080x1080"] = (1080, 1080, f'''<div class="bg" style="background-image:url({foto(d["post"])})"></div><div class="shade"></div><img class="wmc" src="{MARCA}" style="--wy:{int((.22 if MY else .40)*100)}%">
 <img class="logo" src="{MARCA}"><div class="tag">À VENDA</div>
 <div class="txt" style="--b:100px"><div class="kick">{d["local"]}</div><h2 style="font-size:96px">{d["nome"]}</h2>
 <div class="chips"><span>{d["area"]}</span><span>{d["suites"]}</span><span>{d["vagas"]}</span></div>
@@ -98,13 +99,13 @@ CARDS["post-1080x1080"] = (1080, 1080, f'''<div class="bg" style="background-ima
 
 # Stories 9:16
 SW, SH = 1080, 1920
-CARDS["stories-01"] = (SW, SH, f'''<div class="bg" style="background-image:url({foto(d["capa"])});background-position:58% center"></div><div class="shade"></div><img class="wmc" src="{MARCA}" style="--wy:40%">
+CARDS["stories-01"] = (SW, SH, f'''<div class="bg" style="background-image:url({foto(d["capa"])});background-position:58% center"></div><div class="shade"></div><img class="wmc" src="{MARCA}" style="--wy:{int((.22 if MY else .40)*100)}%">
 <img class="logo" src="{MARCA}" style="top:120px"><div class="tag" style="top:156px">À VENDA</div>
 <div class="txt" style="--b:330px"><div class="kick">{d["local"]}</div><h1 style="font-size:130px">{d["nome"]}</h1>
 <div class="chips"><span>{d["area"]}</span><span>{d["suites"]}</span><span>{d["vagas"]}</span></div>
 <div class="price">{d["preco"]}</div></div>
 <div style="position:absolute;left:0;right:0;bottom:170px;text-align:center;font-size:32px;color:#e6ecf5;letter-spacing:.05em">Toque no link para ver a revista ↑</div>{foot()}''')
-CARDS["stories-02"] = (SW, SH, f'''<div class="split" style="--ph:1060px"><div class="ph" style="background-image:url({foto(d["story2"])})"></div><img class="wmc" src="{MARCA}" style="--wy:calc(var(--ph) / 2)">
+CARDS["stories-02"] = (SW, SH, f'''<div class="split" style="--ph:1060px"><div class="ph" style="background-image:url({foto(d["story2"])})"></div><img class="wmc" src="{MARCA}" style="--wy:calc(var(--ph) * {MY or .5})">
 <img class="wm" src="{MARCA}" style="top:120px">
 <div class="txt" style="--b:200px"><div class="kick">Destaques</div><h2>Feito para <i>receber</i></h2>
 <ul class="l">{"".join(f"<li>{x}</li>" for x in d["destaques"])}</ul>
@@ -114,7 +115,7 @@ CARDS["stories-02"] = (SW, SH, f'''<div class="split" style="--ph:1060px"><div c
 # Quadros do Reels (9:16)
 for i,(n,kick,tit) in enumerate(d["reels"],start=1):
     CARDS[f"_reel-{i:02d}"] = (SW, SH, f'''<div class="bg" style="background-image:url({foto(n)})"></div>
-<div class="shade" style="background:linear-gradient(180deg,rgba(10,24,48,.5) 0,rgba(10,24,48,0) 18%,rgba(10,24,48,0) 55%,rgba(10,24,48,.9) 85%)"></div><img class="wmc" src="{MARCA}" style="--wy:42%">
+<div class="shade" style="background:linear-gradient(180deg,rgba(10,24,48,.5) 0,rgba(10,24,48,0) 18%,rgba(10,24,48,0) 55%,rgba(10,24,48,.9) 85%)"></div><img class="wmc" src="{MARCA}" style="--wy:{int((.22 if MY else .42)*100)}%">
 <img class="logo" src="{MARCA}" style="top:120px;width:130px;height:130px">
 <div class="txt" style="--b:300px"><div class="kick">{kick}</div><h2 style="font-size:104px">{tit}</h2></div>{foot()}''')
 

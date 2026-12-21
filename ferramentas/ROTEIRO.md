@@ -8,7 +8,7 @@ Saída: revista em `revista/<slug>/`, kit em `kit/<slug>/`, publicados em https:
 2. **Só dados que o anúncio informa.** O que o anúncio não traz, fica de fora (sem "a confirmar"). Se o anúncio tiver valores divergentes (ex.: condomínio no campo e outro na descrição), usar os **campos estruturados do portal**.
 3. **Nunca publicar andar, número da unidade ou bloco**, mesmo que o anúncio traga.
 4. **Corretor em destaque = quem pediu** (nome, CRECI e WhatsApp do formulário). **Captador no rodapé = Rodrigo Robert, CRECI-DF 21.688 · (61) 98345-0900** (todo anúncio em nome da R2 ou da Atalaia é captação dele).
-5. **Fotos:** até 24, na ordem do anúncio, com marca d'água R2 (o script aplica). Fotos com marca ou nome da Atalaia são permitidas (era a imobiliária do Robert). Nada de foto de outras imobiliárias.
+5. **Fotos:** até 24, na ordem do anúncio, com marca d'água R2 (o script aplica). Fotos com marca ou nome da Atalaia são permitidas (era a imobiliária do Robert); nesse caso, coloque `"marca_y": 0.82` no JSON para a marca d'água da R2 não ficar em cima da marca da Atalaia (exemplo: `exemplos/casa-park-way.json`). Nada de foto de outras imobiliárias.
 6. Não inventar características. Destaques e legendas só com o que está no anúncio ou nas fotos.
 7. Nunca enviar e-mail para ninguém além do corretor que pediu (com cópia para rodrigorobert.r2imoveis@gmail.com). Nunca enviar duas vezes o mesmo pedido.
 

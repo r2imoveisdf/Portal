@@ -41,7 +41,8 @@ def marca(im):
             out.paste(Image.new("RGB", (w, h), contra), (x, y), m.filter(ImageFilter.GaussianBlur(3)).point(lambda v: int(v * .18)))
         out.paste(Image.new("RGB", (w, h), cor), (x, y), m.point(lambda v: int(v * (op if claro else op + .12))))
     out = im.copy()
-    carimbo(out, .36, W / 2, H / 2, .30)
+    my = dados.get("marca_y")  # anúncio com marca d'água de outra empresa (ex.: Atalaia): R2 mais abaixo
+    carimbo(out, .28 if my else .36, W / 2, H * (my or .5), .30)
     cw = int(W * .13); ch = int(MASK.height * cw / MASK.width)
     carimbo(out, .13, W - cw / 2 - W * .03, H - ch / 2 - H * .04, .55, halo=False)
     return out
