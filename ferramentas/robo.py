@@ -163,6 +163,9 @@ def resumo_anuncio(im):
         "comodidades": [((c.get("comodidade") or {}).get("cmd_nome")) for c in im.get("comodidades") or []],
         "codigo": im.get("imv_cod_gaia") or im.get("imv_cod_origem"),
     }
+    for k in ("titulo", "descricao"):  # tira menções a andar, unidade ou bloco antes de mandar ao Claude
+        if campos.get(k):
+            campos[k] = re.sub(r"\s*[-–,;]?\s*\b(andar|unidade|bloco)\b[^-–,;.\n*]*", "", campos[k], flags=re.I)
     return {k: v for k, v in campos.items() if v not in (None, "", [], 0)}
 
 
