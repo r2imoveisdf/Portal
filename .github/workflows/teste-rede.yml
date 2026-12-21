@@ -6,40 +6,27 @@ jobs:
   teste:
     runs-on: ubuntu-latest
     steps:
-      - name: Analisar dados e fotos do site da R2
+      - name: Fotos via site
         shell: bash {0}
         run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
           curl -s -A "$UA" -o r2.html "https://www.r2imoveisdf.com.br/imovel/apartamento/venda/aguas-claras/df/sul/AP1319_RRIMB"
-          F=fydlegpcyj5g1787269032919.jpg
-          for v in "" wmk/ 640x480/ 1280x960/ 1920x1080/ 1024x768/ 800x600/; do
-            r=$(curl -s -A "$UA" -e "https://www.r2imoveisdf.com.br/" -o x.jpg -w "%{http_code} %{size_download}" "https://static.arboimoveis.com.br/AP1319_RRIMB/$v$F")
-            d=$(python3 -c "import struct,sys
-          b=open('x.jpg','rb').read();i=2
-          try:
-           while i<len(b):
-            m=b[i+1];l=struct.unpack('>H',b[i+2:i+4])[0]
-            if m in(0xC0,0xC2):print(struct.unpack('>HH',b[i+5:i+9]));break
-            i+=2+l
-          except Exception as e:print('?')" 2>&1)
-            echo "::notice title=foto $v::$r $d"
-          done
           python3 - <<'PY'
           import re,json
           h=open('r2.html',encoding='utf-8').read()
           d=json.loads(re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',h,re.S).group(1))
-          def walk(o,p,depth=0):
-              if depth>5:return
-              if isinstance(o,dict):
-                  for k,v in o.items():
-                      if isinstance(v,(dict,list)):walk(v,p+'.'+k,depth+1)
-                      else:
-                          s=str(v)[:50].replace('\n',' ')
-                          out.append(f"{p}.{k}={s}")
-              elif isinstance(o,list) and o:
-                  walk(o[0],p+'[0]',depth+1)
-          out=[];walk(d['props'],'props')
-          txt=' | '.join(out)
-          for i in range(0,min(len(txt),36000),3500):
-              print(f"::notice title=json{i//3500}::"+txt[i:i+3500].replace('%','%25'))
+          im=d['props']['pageProps']['imovel']
+          ks=[k for k,v in im.items() if isinstance(v,list)]
+          print("::notice title=listas::"+" ".join(f"{k}({len(im[k])})" for k in ks))
+          for k in ks:
+              if im[k] and isinstance(im[k][0],dict):
+                  print(f"::notice title=item {k}::"+json.dumps(im[k][0],ensure_ascii=False)[:1500])
+          print("::notice title=texto::"+str(im.get('imv_obs'))[:3000].replace('\n',' '))
           PY
+          U="https%3A%2F%2Fstatic.arboimoveis.com.br%2FAP1319_RRIMB%2Ffydlegpcyj5g1787269032919.jpg"
+          for w in 1920 1200; do
+            r=$(curl -s -A "$UA" -o y.jpg -w "%{http_code} %{size_download} %{content_type}" "https://www.r2imoveisdf.com.br/_next/image?url=$U&w=$w&q=90")
+            echo "::notice title=next $w::$r $(file -b y.jpg | head -c 120)"
+          done
+          r=$(curl -s -A "$UA" -H "Accept: image/avif,image/webp,image/*" -H "Referer: https://www.r2imoveisdf.com.br/" -o z.jpg -w "%{http_code} %{size_download}" "https://static.arboimoveis.com.br/AP1319_RRIMB/wmk/fydlegpcyj5g1787269032919.jpg")
+          echo "::notice title=wmk referer::$r $(file -b z.jpg | head -c 100)"
