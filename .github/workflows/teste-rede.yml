@@ -2,24 +2,17 @@ name: teste-rede
 on:
   push:
     branches: [teste-rede]
-permissions:
-  contents: write
 jobs:
   teste:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Baixar pagina e guardar
+      - name: Analisar pagina do site da R2
         shell: bash {0}
         run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          mkdir -p /tmp/out
-          curl -s -A "$UA" -o /tmp/out/r2.html -w "%{http_code}\n" "https://www.r2imoveisdf.com.br/imovel/apartamento/venda/aguas-claras/df/sul/AP1319_RRIMB" > /tmp/out/ambiente.txt 2>&1
-          { which ffmpeg; which google-chrome; python3 --version; } >> /tmp/out/ambiente.txt 2>&1
-          git config user.name "R2 Imóveis"; git config user.email "r2imoveisdf@users.noreply.github.com"
-          git checkout --orphan resultado2
-          git rm -rq --cached . > /dev/null 2>&1
-          cp /tmp/out/* .
-          git add r2.html ambiente.txt
-          git commit -qm "pagina do site"
-          git push -f origin resultado2:teste-rede-resultado
+          curl -s -A "$UA" -o r2.html "https://www.r2imoveisdf.com.br/imovel/apartamento/venda/aguas-claras/df/sul/AP1319_RRIMB"
+          echo "::notice title=ambiente::ffmpeg=$(which ffmpeg) chrome=$(which google-chrome) $(python3 --version) bytes=$(wc -c < r2.html)"
+          echo "::notice title=tamanhos::$(grep -oE 'arboimoveis\.com\.br/AP1319_RRIMB/[A-Za-z0-9x]+/' r2.html | sort | uniq -c | tr '\n' ' ')"
+          echo "::notice title=fotos::$(grep -oE 'arboimoveis\.com\.br/AP1319_RRIMB/[^"\\ ]+' r2.html | head -6 | tr '\n' ' ')"
+          echo "::notice title=json::$(grep -oE '"(area[A-Za-z]*|quartos|suites|banheiros|vagas|valor[A-Za-z]*|condominio|iptu|descricao)"[^,]{0,60}' r2.html | head -15 | tr '\n' ' ')"
+          echo "::notice title=scripts::$(grep -oE '<script[^>]*(id|type)="[^"]+"' r2.html | sort | uniq -c | tr '\n' ' ')"
