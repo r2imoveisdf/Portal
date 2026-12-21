@@ -14,7 +14,7 @@ jobs:
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
           curl -s -A "$UA" -o r2.html "https://www.r2imoveisdf.com.br/imovel/apartamento/venda/aguas-claras/df/sul/AP1319_RRIMB"
           which ffmpeg google-chrome || true
-          (which ffmpeg; which google-chrome; python3 --version) > ambiente.txt 2>&1
+          { which ffmpeg; which google-chrome; python3 --version; } > ambiente.txt 2>&1 || true
       - name: Guardar resultado
         run: |
           git config user.name "R2 Imóveis"; git config user.email "r2imoveisdf@users.noreply.github.com"
