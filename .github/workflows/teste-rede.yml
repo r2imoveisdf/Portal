@@ -6,13 +6,40 @@ jobs:
   teste:
     runs-on: ubuntu-latest
     steps:
-      - name: Analisar pagina do site da R2
+      - name: Analisar dados e fotos do site da R2
         shell: bash {0}
         run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
           curl -s -A "$UA" -o r2.html "https://www.r2imoveisdf.com.br/imovel/apartamento/venda/aguas-claras/df/sul/AP1319_RRIMB"
-          echo "::notice title=ambiente::ffmpeg=$(which ffmpeg) chrome=$(which google-chrome) $(python3 --version) bytes=$(wc -c < r2.html)"
-          echo "::notice title=tamanhos::$(grep -oE 'arboimoveis\.com\.br/AP1319_RRIMB/[A-Za-z0-9x]+/' r2.html | sort | uniq -c | tr '\n' ' ')"
-          echo "::notice title=fotos::$(grep -oE 'arboimoveis\.com\.br/AP1319_RRIMB/[^"\\ ]+' r2.html | head -6 | tr '\n' ' ')"
-          echo "::notice title=json::$(grep -oE '"(area[A-Za-z]*|quartos|suites|banheiros|vagas|valor[A-Za-z]*|condominio|iptu|descricao)"[^,]{0,60}' r2.html | head -15 | tr '\n' ' ')"
-          echo "::notice title=scripts::$(grep -oE '<script[^>]*(id|type)="[^"]+"' r2.html | sort | uniq -c | tr '\n' ' ')"
+          F=fydlegpcyj5g1787269032919.jpg
+          for v in "" wmk/ 640x480/ 1280x960/ 1920x1080/ 1024x768/ 800x600/; do
+            r=$(curl -s -A "$UA" -e "https://www.r2imoveisdf.com.br/" -o x.jpg -w "%{http_code} %{size_download}" "https://static.arboimoveis.com.br/AP1319_RRIMB/$v$F")
+            d=$(python3 -c "import struct,sys
+          b=open('x.jpg','rb').read();i=2
+          try:
+           while i<len(b):
+            m=b[i+1];l=struct.unpack('>H',b[i+2:i+4])[0]
+            if m in(0xC0,0xC2):print(struct.unpack('>HH',b[i+5:i+9]));break
+            i+=2+l
+          except Exception as e:print('?')" 2>&1)
+            echo "::notice title=foto $v::$r $d"
+          done
+          python3 - <<'PY'
+          import re,json
+          h=open('r2.html',encoding='utf-8').read()
+          d=json.loads(re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',h,re.S).group(1))
+          def walk(o,p,depth=0):
+              if depth>5:return
+              if isinstance(o,dict):
+                  for k,v in o.items():
+                      if isinstance(v,(dict,list)):walk(v,p+'.'+k,depth+1)
+                      else:
+                          s=str(v)[:50].replace('\n',' ')
+                          out.append(f"{p}.{k}={s}")
+              elif isinstance(o,list) and o:
+                  walk(o[0],p+'[0]',depth+1)
+          out=[];walk(d['props'],'props')
+          txt=' | '.join(out)
+          for i in range(0,min(len(txt),36000),3500):
+              print(f"::notice title=json{i//3500}::"+txt[i:i+3500].replace('%','%25'))
+          PY
