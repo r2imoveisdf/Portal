@@ -45,4 +45,4 @@ Use `mcp__Jotform__fetch` com o id do envio; as respostas vêm em `metadata.answ
 
 ## Modelo do aviso (link que não é da R2)
 Assunto: `Pedido de revista · link não aceito`
-"Olá, <nome>! Recebemos seu pedido de revista, mas o link enviado não é de um anúncio da R2 Imóveis. A revista e o kit só são gerados a partir de anúncios da R2 Imóveis ou da Atalaia: no site r2imoveisdf.com.br ou no WImóveis (anunciante R2 Imóveis ou Atalaia). Para imóveis do DF Imóveis, use o link do site da R2. É só enviar um novo pedido em portal.r2imoveisdf.com.br. Equipe R2 Imóveis"
+"Olá, <nome>! Recebemos seu pedido de revista, mas o link enviado não é de um anúncio da R2 Imóveis nem da Atalaia. A revista e o kit só são gerados a partir de anúncios da R2 Imóveis ou da Atalaia: no site r2imoveisdf.com.br ou no WImóveis (anunciante R2 Imóveis ou Atalaia). Para imóveis do DF Imóveis, use o link do site da R2. É só enviar um novo pedido em portal.r2imoveisdf.com.br. Equipe R2 Imóveis"
