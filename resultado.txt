@@ -1,0 +1,15 @@
+== pagina wimoveis
+403 5451
+1
+0
+== foto cdn
+200 115861
+== site r2
+200 97620
+46
+== jotform api
+401
+== anthropic api
+401
+== gmail smtp
+smtp 465 ok
