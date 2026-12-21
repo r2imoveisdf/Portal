@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: '*/5 10-23 * * *'
     - cron: '*/5 0-1 * * *'
+  push:
+    branches: [main]
+    paths: ['ferramentas/teste_link.txt']
   workflow_dispatch:
     inputs:
       teste_link:
@@ -25,13 +28,14 @@ jobs:
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       TESTE_LINK: ${{ inputs.teste_link }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Há pedido novo?
         id: ver
         run: |
+          if [ "${{ github.event_name }}" = "push" ]; then TESTE_LINK=$(head -1 ferramentas/teste_link.txt); echo "TESTE_LINK=$TESTE_LINK" >> "$GITHUB_ENV"; fi
           if [ -n "$TESTE_LINK" ]; then echo "tem=1" >> "$GITHUB_OUTPUT"; exit 0; fi
           python3 ferramentas/robo.py --verificar
       - name: Preparar ferramentas
@@ -42,5 +46,6 @@ jobs:
       - name: Gerar e enviar
         if: steps.ver.outputs.tem == '1'
         run: |
-          if [ -n "$TESTE_LINK" ]; then python3 ferramentas/robo.py --teste "$TESTE_LINK"
+          if [ -n "$TESTE_LINK" ] && [ -z "$ANTHROPIC_API_KEY" ]; then python3 ferramentas/robo.py --ensaio "$TESTE_LINK"
+          elif [ -n "$TESTE_LINK" ]; then python3 ferramentas/robo.py --teste "$TESTE_LINK"
           else python3 ferramentas/robo.py; fi

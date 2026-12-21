@@ -472,6 +472,18 @@ def processar(envio_id, c, pedidos, teste=False):
 
 def main():
     args = sys.argv[1:]
+    if args[:1] == ["--ensaio"]:
+        # sem chaves: confere só a leitura do anúncio e das fotos no site da R2
+        url = validar_link(args[1]); im = ler_anuncio(url); a = resumo_anuncio(im)
+        fotos = baixar_fotos(im, url, pathlib.Path("/tmp/fotos/ensaio"))
+        from PIL import Image
+        tam = Image.open(f"/tmp/fotos/ensaio/{fotos[0]}.jpg").size
+        aviso_actions("Ensaio: anúncio", f"{a.get('titulo')} · R$ {a.get('preco_venda') or a.get('preco_locacao')} · "
+                      f"{a.get('quartos')} quartos · {a.get('area_util_m2')} m²")
+        aviso_actions("Ensaio: fotos", f"{len(fotos)} fotos baixadas, {tam[0]}x{tam[1]}")
+        faltam = [k for k in ("ANTHROPIC_API_KEY", "JOTFORM_API_KEY", "GMAIL_APP_PASSWORD") if not os.environ.get(k)]
+        aviso_actions("Chaves", "faltam: " + ", ".join(faltam) if faltam else "as 3 chaves estão cadastradas")
+        return
     if args[:1] == ["--teste"]:
         c = {"nome": "Rodrigo Robert", "creci": "CRECI-DF 21.688", "whats": "61983450900",
              "email": R2_EMAIL, "link": args[1], "obs": ""}
