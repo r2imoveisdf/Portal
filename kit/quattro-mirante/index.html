@@ -43,7 +43,7 @@ footer{margin-top:36px;padding:22px 20px;background:var(--navy);color:#7f93ad;fo
 </style>
 </head>
 <body>
-<header><div class="wrap"><img src="logo.jpg" alt="R2 Imóveis"><div><h1>Kit para redes sociais · <i>Quattro Mirante</i></h1><p>Quadra 204, Águas Claras Sul · Corretor: Rodrigo Robert, CRECI-DF 21.688</p></div></div></header>
+<header><div class="wrap"><img src="logo.jpg" alt="R2 Imóveis"><div><h1>Kit para redes sociais · <i>Quattro Mirante</i></h1><p>Quadra 204 · Águas Claras Sul · Corretor: Rodrigo Robert, CRECI-DF 21.688</p></div></div></header>
 <nav class="tabs"><a href="#carrossel">Carrossel</a><a href="#post">Post</a><a href="#stories">Stories</a><a href="#reels">Reels / TikTok</a><a href="#legendas">Legendas</a><a href="kit-quattro-mirante.zip" download>Baixar tudo (.zip)</a></nav>
 <main class="wrap">
 
@@ -52,14 +52,14 @@ footer{margin-top:36px;padding:22px 20px;background:var(--navy);color:#7f93ad;fo
 <div class="btns"><a class="btn dl" href="kit-quattro-mirante.zip" download>Baixar carrossel e todo o kit (.zip)</a></div></section>
 
 <section id="post"><h2>Post único</h2><p class="hint">1080×1080 para feed, grupos e marketplace.</p>
-<div class="row r11"><img src="arquivos/post-1080x1080.jpg" alt="Post quadrado do Quattro Mirante"></div>
+<div class="row r11"><img src="arquivos/post-1080x1080.jpg" alt="Post quadrado"></div>
 <div class="btns"><a class="btn dl" href="arquivos/post-1080x1080.jpg" download>Baixar post</a></div></section>
 
 <section id="stories"><h2>Stories</h2><p class="hint">2 telas 9:16 para Instagram, Facebook e status do WhatsApp. No Instagram, adicione o adesivo de link com a revista.</p>
 <div class="row r916"><img src="arquivos/stories-01.jpg" alt="Story 1"><img src="arquivos/stories-02.jpg" alt="Story 2"></div>
 <div class="btns"><a class="btn dl" href="arquivos/stories-01.jpg" download>Baixar story 1</a><a class="btn dl" href="arquivos/stories-02.jpg" download>Baixar story 2</a><button class="btn cp" data-copy="https://portal.r2imoveisdf.com.br/revista/quattro-mirante/">Copiar link da revista</button></div></section>
 
-<section id="reels"><h2>Reels e TikTok</h2><p class="hint">Vídeo vertical de 20 segundos, sem música.</p>
+<section id="reels"><h2>Reels e TikTok</h2><p class="hint">Vídeo vertical, sem música.</p>
 <div class="row r916"><video src="arquivos/reels-quattro-mirante.mp4" controls playsinline muted preload="metadata" poster="arquivos/stories-01.jpg"></video></div>
 <div class="btns"><a class="btn dl" href="arquivos/reels-quattro-mirante.mp4" download>Baixar vídeo</a></div>
 <p class="note">Ao postar, escolha uma música da biblioteca do próprio Instagram ou TikTok. Música de fora pode derrubar o post por direitos autorais.</p></section>
@@ -115,7 +115,7 @@ Rodrigo Robert · CRECI-DF 21.688
 <script>
 {
 const car=document.getElementById('car');
-car.innerHTML=[1,2,3,4,5,6,7].map(n=>`<img src="arquivos/carrossel-0${n}.jpg" alt="Card ${n} do carrossel" loading="lazy">`).join('');
+car.innerHTML=Array.from({length:7},(_,i)=>i+1).map(n=>`<img src="arquivos/carrossel-${String(n).padStart(2,'0')}.jpg" alt="Card ${n} do carrossel" loading="lazy">`).join('');
 const toast=document.getElementById('toast');
 const say=t=>{toast.textContent=t;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1800)};
 document.addEventListener('click',async e=>{
