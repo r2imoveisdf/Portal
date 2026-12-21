@@ -9,15 +9,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Baixar pagina do site da R2
+      - name: Baixar pagina e guardar
+        shell: bash {0}
         run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          curl -s -A "$UA" -o r2.html "https://www.r2imoveisdf.com.br/imovel/apartamento/venda/aguas-claras/df/sul/AP1319_RRIMB"
-          which ffmpeg google-chrome || true
-          { which ffmpeg; which google-chrome; python3 --version; } > ambiente.txt 2>&1 || true
-      - name: Guardar resultado
-        run: |
+          mkdir -p /tmp/out
+          curl -s -A "$UA" -o /tmp/out/r2.html -w "%{http_code}\n" "https://www.r2imoveisdf.com.br/imovel/apartamento/venda/aguas-claras/df/sul/AP1319_RRIMB" > /tmp/out/ambiente.txt 2>&1
+          { which ffmpeg; which google-chrome; python3 --version; } >> /tmp/out/ambiente.txt 2>&1
           git config user.name "R2 Imóveis"; git config user.email "r2imoveisdf@users.noreply.github.com"
-          git checkout --orphan teste-rede-resultado
-          git rm -rq --cached . ; git add r2.html ambiente.txt
-          git commit -qm "pagina do site"; git push -f origin teste-rede-resultado
+          git checkout --orphan resultado2
+          git rm -rq --cached . > /dev/null 2>&1
+          cp /tmp/out/* .
+          git add r2.html ambiente.txt
+          git commit -qm "pagina do site"
+          git push -f origin resultado2:teste-rede-resultado
