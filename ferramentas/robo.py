@@ -522,6 +522,16 @@ def vigiar(minutos):
 
 def main():
     args = sys.argv[1:]
+    if args[:1] == ["--teste"] and args[1].strip().lower() == "email":
+        senha = re.sub(r"\s", "", os.environ.get("GMAIL_APP_PASSWORD", ""))
+        aviso_actions("Senha de app", f"{len(senha)} caracteres; formato de senha de app: {bool(re.fullmatch(r'[a-z]{16}', senha))}; "
+                      f"só ASCII: {senha.isascii()}")
+        try:
+            enviar_email(R2_EMAIL, "Teste do robô do portal", "<p>E-mail de teste do robô do Portal R2 Imóveis.</p>", copia_r2=False)
+            aviso_actions("E-mail", "enviado")
+        except Exception as e:
+            aviso_actions("E-mail", str(e))
+        return
     if args[:1] == ["--ensaio"]:
         # sem chaves: confere só a leitura do anúncio e das fotos no site da R2
         url = validar_link(args[1]); im = ler_anuncio(url); a = resumo_anuncio(im)
