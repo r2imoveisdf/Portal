@@ -1,0 +1,46 @@
+name: Pedidos do portal
+# Revista + kit de redes sociais: lê os pedidos do Jotform, gera, publica e envia o e-mail.
+# A cada 5 minutos, das 7h às 22h de Brasília (10h a 01h UTC). Também roda pelo botão "Run workflow".
+on:
+  schedule:
+    - cron: '*/5 10-23 * * *'
+    - cron: '*/5 0-1 * * *'
+  workflow_dispatch:
+    inputs:
+      teste_link:
+        description: 'Teste: link de um imóvel do site da R2 (o e-mail vai só para a R2)'
+        required: false
+concurrency:
+  group: pedidos
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  robo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      JOTFORM_API_KEY: ${{ secrets.JOTFORM_API_KEY }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      TESTE_LINK: ${{ inputs.teste_link }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Há pedido novo?
+        id: ver
+        run: |
+          if [ -n "$TESTE_LINK" ]; then echo "tem=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 ferramentas/robo.py --verificar
+      - name: Preparar ferramentas
+        if: steps.ver.outputs.tem == '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pillow playwright
+      - name: Gerar e enviar
+        if: steps.ver.outputs.tem == '1'
+        run: |
+          if [ -n "$TESTE_LINK" ]; then python3 ferramentas/robo.py --teste "$TESTE_LINK"
+          else python3 ferramentas/robo.py; fi

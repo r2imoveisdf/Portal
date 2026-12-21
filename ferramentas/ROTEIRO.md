@@ -1,5 +1,9 @@
 # Roteiro: revista + kit de redes sociais (Portal R2 Imóveis)
 
+> **Desde 21/12/2026 os pedidos são atendidos pelo robô `ferramentas/robo.py`** (GitHub Actions, workflow
+> "Pedidos do portal", a cada 5 min das 7h às 22h). Só são aceitos links do site da R2 (r2imoveisdf.com.br);
+> link do WImóveis recebe um e-mail pedindo o link do site. Este roteiro manual vale só como plano B.
+
 Entrada: pedidos do formulário Jotform **263536380614054** ("Pedir revista do imóvel").
 Saída: revista em `revista/<slug>/`, kit em `kit/<slug>/`, publicados em https://portal.r2imoveisdf.com.br, e e-mail ao corretor.
 
