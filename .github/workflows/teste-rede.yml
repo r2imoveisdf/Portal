@@ -1,0 +1,38 @@
+name: teste-rede
+on:
+  push:
+    branches: [teste-rede]
+permissions:
+  contents: write
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testar acesso
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          {
+          echo "== pagina wimoveis"
+          curl -s -A "$UA" -o p.html -w "%{http_code} %{size_download}\n" "https://www.wimoveis.com.br/propriedades/04-quartos-3-suites-condominio-fechado-lazer-park-3031015919.html"
+          grep -c "Just a moment" p.html
+          grep -oE "imovelwebcdn.com/avisos/[^\"' ]+\.jpg" p.html | sort -u | wc -l
+          grep -oE "imovelwebcdn.com/avisos/[^\"' ]+\.jpg" p.html | sort -u | head -3
+          echo "== foto cdn"
+          curl -s -A "$UA" -o f.jpg -w "%{http_code} %{size_download}\n" "https://imgbr.imovelwebcdn.com/avisos/resize/2/30/54/14/87/04/1200x1200/7708147800.jpg"
+          echo "== site r2"
+          curl -s -A "$UA" -o r.html -w "%{http_code} %{size_download}\n" "https://www.r2imoveisdf.com.br/imovel/apartamento/venda/aguas-claras/df/sul/AP1319_RRIMB"
+          grep -oE "https://[^\"' ]+\.(jpg|jpeg|webp)" r.html | sort -u | wc -l
+          echo "== jotform api"
+          curl -s -o /dev/null -w "%{http_code}\n" "https://api.jotform.com/user"
+          echo "== anthropic api"
+          curl -s -o /dev/null -w "%{http_code}\n" "https://api.anthropic.com/v1/models"
+          echo "== gmail smtp"
+          timeout 8 bash -c "</dev/tcp/smtp.gmail.com/465" && echo "smtp 465 ok"
+          } > resultado.txt 2>&1
+          cat resultado.txt
+      - name: Guardar resultado
+        run: |
+          git config user.name "R2 Imóveis"; git config user.email "r2imoveisdf@users.noreply.github.com"
+          git checkout --orphan teste-rede-resultado
+          git rm -rq --cached . ; git add resultado.txt
+          git commit -qm "resultado do teste de rede"; git push -f origin teste-rede-resultado
