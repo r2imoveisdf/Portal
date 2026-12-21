@@ -14,11 +14,13 @@ body{margin:0;background:var(--cream);color:#1b2a41;font:15px/1.55 Montserrat,sy
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.05}
 header{background:var(--navy);color:#fff;padding:26px 20px 30px}
 .wrap{max-width:980px;margin:auto;padding:0 20px}
-header .wrap{display:flex;gap:16px;align-items:center;padding:0}
-header img{width:64px;height:64px;border-radius:12px;border:1px solid rgba(201,162,74,.5)}
-header h1{font-size:36px}header h1 i{color:var(--gold)}
+header .wrap{text-align:center;padding:0}
+header img{width:150px;height:auto;display:block;margin:0 auto}
+header .sel{display:flex;align-items:center;gap:14px;justify-content:center;margin:16px auto 10px;max-width:460px}header .sel::before,header .sel::after{content:"";flex:1;height:1px;background:var(--gold)}header .sel span{font:300 12px Montserrat,system-ui,sans-serif;letter-spacing:.34em;margin-right:-.34em;text-transform:uppercase;white-space:nowrap}
+header h1{font-size:clamp(30px,7vw,42px);color:var(--gold);font-style:italic}
 header p{margin:4px 0 0;color:#a9b8cc;font-size:13.5px}
 nav.tabs{position:sticky;top:0;z-index:3;background:var(--cream);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
+@media(min-width:900px){nav.tabs{justify-content:center}}
 nav.tabs a{flex:none;text-decoration:none;color:var(--navy);font-weight:600;font-size:13.5px;padding:9px 14px;border-radius:20px;border:1px solid var(--line);background:#fff}
 section{padding:30px 0 8px}
 section h2{font-size:32px;margin-bottom:4px}
@@ -43,7 +45,7 @@ footer{margin-top:36px;padding:22px 20px;background:var(--navy);color:#7f93ad;fo
 </style>
 </head>
 <body>
-<header><div class="wrap"><img src="logo.jpg" alt="R2 Imóveis"><div><h1>Kit para redes sociais · <i>{{NOME}}</i></h1><p>{{LOCAL}} · Corretor: {{CORRETOR}}</p></div></div></header>
+<header><div class="wrap"><a href="/"><img src="/marca.png" alt="R2 Imóveis"></a><div class="sel"><span>Kit para redes sociais</span></div><h1>{{NOME}}</h1><p>{{LOCAL}}<br>Corretor: {{CORRETOR}}</p></div></header>
 <nav class="tabs"><a href="#carrossel">Carrossel</a><a href="#post">Post</a><a href="#stories">Stories</a><a href="#reels">Reels / TikTok</a><a href="#legendas">Legendas</a><a href="kit-{{SLUG}}.zip" download>Baixar tudo (.zip)</a></nav>
 <main class="wrap">
 
