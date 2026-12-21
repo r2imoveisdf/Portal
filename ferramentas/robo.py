@@ -68,10 +68,17 @@ def salvar_pedidos(lista):
 
 
 def envios_jotform():
-    chave = os.environ["JOTFORM_API_KEY"]
-    url = (f"https://api.jotform.com/form/{FORM}/submissions?apiKey={urllib.parse.quote(chave)}"
-           "&limit=50&orderby=created_at&direction=DESC")
-    return json.loads(get(url))["content"]
+    chave = os.environ["JOTFORM_API_KEY"].strip()
+    erros = []
+    for base in ("https://api.jotform.com", "https://eu-api.jotform.com"):
+        url = f"{base}/form/{FORM}/submissions?limit=50&orderby=created_at&direction=DESC"
+        for extra in ({"APIKEY": chave}, None):
+            try:
+                u = url if extra else url + "&apiKey=" + urllib.parse.quote(chave)
+                return json.loads(get(u, extra or {}))["content"]
+            except Exception as e:
+                erros.append(f"{base.split('//')[1]}: {e}")
+    raise RuntimeError("; ".join(erros))
 
 
 def novos(envios, pedidos):
@@ -312,9 +319,27 @@ def enviar_email(para, assunto, corpo_html, anexo=None, copia_r2=True):
     msg.add_alternative(corpo_html, subtype="html")
     if anexo:
         msg.add_attachment(anexo.read_bytes(), maintype="application", subtype="pdf", filename=anexo.name)
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as s:
-        s.login(R2_EMAIL, os.environ["GMAIL_APP_PASSWORD"].replace(" ", ""))
-        s.send_message(msg)
+    senha = re.sub(r"\s", "", os.environ["GMAIL_APP_PASSWORD"])
+    erros = []
+    for tentativa in range(2):
+        for porta in (465, 587):
+            etapa = "conexão"
+            try:
+                srv = smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) if porta == 465 else smtplib.SMTP("smtp.gmail.com", 587, timeout=60)
+                with srv as s:
+                    if porta == 587:
+                        s.ehlo(); s.starttls(); s.ehlo()
+                    etapa = "login"
+                    s.login(R2_EMAIL, senha)
+                    etapa = "envio"
+                    s.send_message(msg)
+                return
+            except smtplib.SMTPAuthenticationError as e:
+                raise RuntimeError(f"o Gmail recusou a senha de app (GMAIL_APP_PASSWORD): {e.smtp_code}")
+            except Exception as e:
+                erros.append(f"porta {porta}, {etapa}: {type(e).__name__} {e}")
+        time.sleep(10)
+    raise RuntimeError("e-mail não saiu: " + " | ".join(erros))
 
 
 def aviso_r2(assunto, texto):
@@ -473,6 +498,28 @@ def processar(envio_id, c, pedidos, teste=False):
             log("registro do pedido não foi publicado:", e)
 
 
+def vigiar(minutos):
+    """Plantão: verifica os pedidos a cada minuto até as 22h de Brasília (ou o limite em minutos)."""
+    inicio = time.time(); falhas = 0
+    while time.time() - inicio < minutos * 60:
+        hora = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).hour
+        if not 7 <= hora < 22:
+            aviso_actions("Plantão", "fora do horário (7h às 22h)"); return
+        try:
+            subprocess.run(["git", "pull", "-q", "--rebase"], cwd=RAIZ)
+            pedidos = carregar_pedidos()
+            for e in novos(envios_jotform(), pedidos):
+                processar(e["id"], respostas(e), pedidos)
+            falhas = 0
+        except Exception as e:
+            falhas += 1
+            log("verificação falhou:", e)
+            if falhas == 3:
+                aviso_actions("Jotform", f"não consegui ler os pedidos: {e}")
+                aviso_r2("não consigo ler os pedidos do Jotform", f"Três tentativas seguidas falharam.\nMotivo: {e}")
+        time.sleep(60)
+
+
 def main():
     args = sys.argv[1:]
     if args[:1] == ["--ensaio"]:
@@ -491,6 +538,9 @@ def main():
         c = {"nome": "Rodrigo Robert", "creci": "CRECI-DF 21.688", "whats": "61983450900",
              "email": R2_EMAIL, "link": args[1], "obs": ""}
         processar("teste", c, carregar_pedidos(), teste=True)
+        return
+    if args[:1] == ["--vigiar"]:
+        vigiar(float(args[1]) if len(args) > 1 else 330)
         return
     pedidos = carregar_pedidos()
     if not os.environ.get("JOTFORM_API_KEY"):

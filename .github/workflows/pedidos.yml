@@ -1,10 +1,11 @@
 name: Pedidos do portal
 # Revista + kit de redes sociais: lê os pedidos do Jotform, gera, publica e envia o e-mail.
-# A cada 5 minutos, das 7h às 22h de Brasília (10h a 01h UTC). Também roda pelo botão "Run workflow".
+# Plantão das 7h às 22h de Brasília: cada rodada fica verificando o formulário a cada minuto por até 5h30.
+# Os horários abaixo só reabrem o plantão se ele cair (o GitHub atrasa ou pula agendamentos).
 on:
   schedule:
-    - cron: '*/5 10-23 * * *'
-    - cron: '*/5 0-1 * * *'
+    - cron: '*/30 10-23 * * *'
+    - cron: '*/30 0 * * *'
   push:
     branches: [main]
     paths: ['ferramentas/teste_link.txt']
@@ -14,14 +15,14 @@ on:
         description: 'Teste: link de um imóvel do site da R2 (o e-mail vai só para a R2)'
         required: false
 concurrency:
-  group: pedidos
+  group: pedidos-${{ github.event_name }}
   cancel-in-progress: false
 permissions:
   contents: write
 jobs:
   robo:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 350
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       JOTFORM_API_KEY: ${{ secrets.JOTFORM_API_KEY }}
@@ -36,8 +37,7 @@ jobs:
         id: ver
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then TESTE_LINK=$(head -1 ferramentas/teste_link.txt); echo "TESTE_LINK=$TESTE_LINK" >> "$GITHUB_ENV"; fi
-          if [ -n "$TESTE_LINK" ]; then echo "tem=1" >> "$GITHUB_OUTPUT"; exit 0; fi
-          python3 ferramentas/robo.py --verificar
+          echo "tem=1" >> "$GITHUB_OUTPUT"
       - name: Preparar ferramentas
         if: steps.ver.outputs.tem == '1'
         run: |
@@ -48,4 +48,4 @@ jobs:
         run: |
           if [ -n "$TESTE_LINK" ] && [ -z "$ANTHROPIC_API_KEY" ]; then python3 ferramentas/robo.py --ensaio "$TESTE_LINK"
           elif [ -n "$TESTE_LINK" ]; then python3 ferramentas/robo.py --teste "$TESTE_LINK"
-          else python3 ferramentas/robo.py; fi
+          else python3 ferramentas/robo.py --vigiar 330; fi
