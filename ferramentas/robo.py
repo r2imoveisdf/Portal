@@ -547,6 +547,11 @@ def main():
             passos.append(f"falhou: {type(e).__name__} {e}")
         aviso_actions("SMTP passo a passo", " | ".join(passos))
         try:
+            env = envios_jotform()
+            aviso_actions("Jotform", f"chave aceita; {len(env)} envios lidos; novos: {len(novos(env, carregar_pedidos()))}")
+        except Exception as e:
+            aviso_actions("Jotform", f"falhou: {e}")
+        try:
             enviar_email(R2_EMAIL, "Teste do robô do portal", "<p>E-mail de teste do robô do Portal R2 Imóveis.</p>", copia_r2=False)
             aviso_actions("E-mail", "enviado")
         except Exception as e:
