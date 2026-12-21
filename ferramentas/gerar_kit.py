@@ -86,7 +86,8 @@ CARDS[f"carrossel-{k:02d}"] = (W, H, f'''<img class="brand" src="{MARCA}"><div c
 <div class="price">{d["preco"]}</div>
 <div class="small">{d["area"]} · {d["suites"]} · {d["vagas"]}</div>
 <div class="cta">WhatsApp {c["whats"]}</div>
-<div class="small">Revista completa do imóvel no link da bio</div></div>{foot()}''')
+<div class="small">Revista completa do imóvel no link da bio</div>
+<div class="small" style="margin-top:14px;color:#c9a24a">@r2i.moveis · www.r2imoveisdf.com.br</div></div>{foot()}''')
 
 # Post quadrado
 CARDS["post-1080x1080"] = (1080, 1080, f'''<div class="bg" style="background-image:url({foto(d["post"])})"></div><div class="shade"></div><img class="wmc" src="{MARCA}" style="--wy:40%">
@@ -107,7 +108,8 @@ CARDS["stories-02"] = (SW, SH, f'''<div class="split" style="--ph:1060px"><div c
 <img class="wm" src="{MARCA}" style="top:120px">
 <div class="txt" style="--b:200px"><div class="kick">Destaques</div><h2>Feito para <i>receber</i></h2>
 <ul class="l">{"".join(f"<li>{x}</li>" for x in d["destaques"])}</ul>
-<div class="cta">WhatsApp {c["whats"]}</div></div></div>{foot()}''')
+<div class="cta">WhatsApp {c["whats"]}</div>
+<div class="small" style="margin-top:18px;color:#c9a24a">@r2i.moveis · www.r2imoveisdf.com.br</div></div></div>{foot()}''')
 
 # Quadros do Reels (9:16)
 for i,(n,kick,tit) in enumerate(d["reels"],start=1):

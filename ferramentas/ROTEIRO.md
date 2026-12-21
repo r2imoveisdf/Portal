@@ -26,7 +26,7 @@ Saída: revista em `revista/<slug>/`, kit em `kit/<slug>/`, publicados em https:
    - `ficha`: só itens que o anúncio informa. Nunca andar/unidade/bloco.
    - `social` e `intima`: distribuir as fotos pelos ambientes; legendas curtas e fiéis ao que aparece. Seção sem fotos pode ficar com lista vazia (some da revista).
    - `condominio`: itens de lazer do anúncio; `foto` = fachada/aérea/lazer, se houver.
-   - `kit.slides` (4 cards), `kit.reels` (6 quadros), `kit.destaques` (4 linhas) e `kit.legendas` (instagram, tiktok, whatsapp). A legenda de WhatsApp termina com o link da revista `https://portal.r2imoveisdf.com.br/revista/<slug>/` e o nome/CRECI/WhatsApp do corretor que pediu. Todas trazem "R2 Imóveis · CRECI 28126".
+   - `kit.slides` (4 cards), `kit.reels` (6 quadros), `kit.destaques` (4 linhas) e `kit.legendas` (instagram, tiktok, whatsapp). A legenda de WhatsApp termina com o link da revista `https://portal.r2imoveisdf.com.br/revista/<slug>/` e o nome/CRECI/WhatsApp do corretor que pediu. Todas trazem "R2 Imóveis · CRECI 28126" e "@r2i.moveis · www.r2imoveisdf.com.br" (Instagram e site da R2).
    - Locação: `"finalidade": "Locação"` e `preco` = aluguel mensal.
 6. **Gerar:**
    - `python3 ferramentas/gerar_revista.py /tmp/<slug>.json /tmp/fotos/<slug> revista/<slug> "/tmp/Revista R2 - <Nome>.pdf"`
