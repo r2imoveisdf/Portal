@@ -52,5 +52,14 @@
   "slug": "",
   "data": "2026-12-21",
   "status": "cancelado (duplicado de 6736762368317980472)"
+ },
+ {
+  "id": "6736762368317980472",
+  "slug": "quadra-12-park-way",
+  "data": "2026-12-21",
+  "status": "enviado",
+  "tentativas": 1,
+  "codigo": "CA0073_RRIMB",
+  "corretor": "16f9fda60540"
  }
 ]
