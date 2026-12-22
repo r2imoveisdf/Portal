@@ -433,7 +433,7 @@ def processar(envio_id, c, pedidos, teste=False):
         ch = hashlib.sha256(c["email"].lower().encode()).hexdigest()[:12]
         base = slugify(anuncio.get("condominio_nome") or anuncio.get("titulo"))
         slug = escolher_slug(base, codigo, ch, c["nome"].split()[0], pedidos)
-        reg.update(slug=slug, codigo=codigo, corretor=ch)
+        reg.update(slug=slug, codigo=codigo, corretor=ch, link=url)
         pasta = pathlib.Path("/tmp/fotos") / slug
         fotos_ok = baixar_fotos(im, url, pasta)
         log(f"{len(fotos_ok)} fotos; slug {slug}")

@@ -59,6 +59,52 @@ ul.l li::before{{content:"◆  ";color:#c9a24a}}
 .small{{font-size:28px;color:#a9b8cc;margin-top:22px;line-height:1.5}}
 """
 
+# ---------- estilos: 1 Clássico (azul e dourado), 2 Claro (editorial), 3 Moderno (faixas de cor) ----------
+TEMAS = {1: "", 2: """
+body{background:#f3ede2;color:#0e2340}
+.bg{inset:44px 44px var(--pb,540px) 44px;border-radius:26px}
+.shade{display:none}
+.tag{background:#0e2340;color:#fff;border-color:#0e2340;top:76px;right:76px}
+.kick{color:#9a7a2e}
+h1,h2{font-family:Mont;font-weight:700;letter-spacing:-.02em;color:#0e2340}
+h1{font-size:84px!important;line-height:1.02}h2{font-size:64px!important;line-height:1.06}
+h1 i,h2 i{font-family:Corm;font-weight:600;font-size:1.15em;color:#b08a36}
+.chips span{border-color:#0e2340;color:#0e2340}
+.price{color:#0e2340;font-family:Mont;font-weight:700;font-size:72px!important}
+.foot{background:#e7ddca;color:#5b6b80}.foot b{color:#0e2340}
+.num{background:#0e2340;color:#fff;top:76px;right:76px}
+.split .ph{left:44px;right:44px;top:44px;border-radius:26px}
+.split .ph2{border-color:#f3ede2;right:84px}
+ul.l{color:#24364f}ul.l li::before{color:#b08a36}
+.small{color:#5b6b80}p.lead{color:#24364f}
+.txt{left:76px;right:76px}
+body.s1080x1080 .bg{bottom:500px}
+body.s1080x1920 .bg{bottom:760px}
+body.s1080x1920.reel .bg{bottom:44px}
+.brand{background:#0e2340;padding:34px 40px;border-radius:26px;width:360px}
+body.s1080x1920.reel .txt{background:#f3ede2;border-radius:22px;padding:34px 40px;left:76px;right:76px}
+""", 3: """
+body{background:#0b1a33}
+.shade{background:linear-gradient(180deg,rgba(8,18,36,.15) 0,rgba(8,18,36,.05) 40%,rgba(8,18,36,.55) 100%)}
+.tag{top:auto!important;bottom:120px;right:56px;background:#c9a24a;color:#0e2340;border-color:#c9a24a}
+.txt{top:96px;bottom:auto!important;left:56px;right:auto;max-width:80%;background:#c9a24a;color:#0e2340;padding:40px 46px 44px;border-radius:0 0 46px 0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.kick{color:#0e2340;opacity:.75}
+h1,h2{font-family:Mont;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;color:#0e2340}
+h1{font-size:76px!important;line-height:1}h2{font-size:58px!important;line-height:1.04}
+h1 i,h2 i{color:#fff;font-style:normal}
+.chips span{border-color:#0e2340;color:#0e2340;font-weight:600}
+.price{color:#0e2340;font-family:Mont;font-weight:700;font-size:66px!important}
+.foot{background:#c9a24a;color:#0e2340}.foot b{color:#0e2340}
+.num{top:auto;bottom:120px;right:56px;background:#0e2340}
+.split .ph{inset:0;height:auto}
+.split .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,36,0) 50%,rgba(8,18,36,.5) 100%)}
+.split .ph2{top:auto;bottom:220px;left:56px;right:auto;width:360px;height:240px;border-color:#c9a24a}
+ul.l{color:#0e2340;font-weight:600;font-size:31px}ul.l li::before{color:#fff}
+.small{color:#24364f}.cta{background:#0e2340;color:#fff}
+body.s1080x1920 .txt{top:200px}
+.brand{top:auto;bottom:240px;width:340px}
+.txt .small[style*="c9a24a"]{color:#0e2340!important}
+"""}
 def foot():
     return f'<div class="foot"><span><b>{c["nome"]}</b> · {c["creci"]}</span><span>R2 Imóveis · CRECI 28126</span></div>'
 
@@ -119,37 +165,47 @@ for i,(n,kick,tit) in enumerate(d["reels"],start=1):
 <img class="logo" src="{MARCA}" style="top:120px;width:130px;height:130px">
 <div class="txt" style="--b:300px"><div class="kick">{kick}</div><h2 style="font-size:104px">{tit}</h2></div>{foot()}''')
 
-html = lambda w, h, body: f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>:root{{--w:{w}px;--h:{h}px}}{CSS}</style></head><body>{body}</body></html>'
+html = lambda w, h, body, tema, extra: (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>:root{{--w:{w}px;--h:{h}px}}{CSS}{TEMAS[tema]}</style></head>'
+                                        f'<body class="s{w}x{h} {extra}">{body}</body></html>')
 with sync_playwright() as pw:
     nav = pw.chromium.launch(executable_path="/usr/bin/google-chrome")
-    for nome, (w, h, body) in CARDS.items():
-        pg = nav.new_page(viewport={"width": w, "height": h})
-        tmp = saida / f"_{nome}.html"; tmp.write_text(html(w, h, body), encoding="utf-8")
-        pg.goto(tmp.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
-        pg.screenshot(path=str(saida / f"{nome}.jpg"), type="jpeg", quality=90)
-        tmp.unlink(); pg.close()
+    for tema in (1, 2, 3):
+        pasta = saida / f"e{tema}"; pasta.mkdir(parents=True, exist_ok=True)
+        for nome, (w, h, body) in CARDS.items():
+            pg = nav.new_page(viewport={"width": w, "height": h})
+            tmp = pasta / f"_{nome}.html"; tmp.write_text(html(w, h, body, tema, "reel" if nome.startswith("_reel") else ""), encoding="utf-8")
+            pg.goto(tmp.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
+            pg.screenshot(path=str(pasta / f"{nome}.jpg"), type="jpeg", quality=90)
+            tmp.unlink(); pg.close()
     nav.close()
 
 import shutil, subprocess, zipfile
-kit = saida.parent; arq = kit / "arquivos"; arq.mkdir(exist_ok=True)
-for f in saida.glob("*.jpg"):
-    if not f.name.startswith("_"): shutil.copy(f, arq / f.name)
-# vídeo Reels/TikTok: quadros do reels + story de destaques no final
-quadros = sorted(saida.glob("_reel-*.jpg")) + [saida / "stories-02.jpg"]
+kit = saida.parent; arq = kit / "arquivos"
+if arq.exists(): shutil.rmtree(arq)
+arq.mkdir()
 Dur, Fd = 3.3, 0.5
-args = []
-for q in quadros: args += ["-loop", "1", "-t", str(Dur), "-i", str(q)]
-fc = "".join(f"[{i}:v]scale=1620:2880,zoompan=z='min(zoom+0.0007,1.07)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=99:s=1080x1920:fps=30,setsar=1,format=yuv420p,trim=duration={Dur}[v{i}];" for i in range(len(quadros)))
-prev = "v0"
-for i in range(1, len(quadros)):
-    fc += f"[{prev}][v{i}]xfade=transition=fade:duration={Fd}:offset={round(i*(Dur-Fd),2)}[x{i}];"; prev = f"x{i}"
-video = arq / f"reels-{kit.name}.mp4"
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args, "-filter_complex", fc.rstrip(";"), "-map", f"[{prev}]",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-movflags", "+faststart", str(video)], check=True)
+for tema in (1, 2, 3):
+    pasta = saida / f"e{tema}"
+    dest = arq if tema == 1 else arq / f"e{tema}"; dest.mkdir(exist_ok=True)
+    for f in pasta.glob("*.jpg"):
+        if not f.name.startswith("_"): shutil.copy(f, dest / f.name)
+    # vídeo Reels/TikTok: quadros do reels + story de destaques no final
+    quadros = sorted(pasta.glob("_reel-*.jpg")) + [pasta / "stories-02.jpg"]
+    args = []
+    for q in quadros: args += ["-loop", "1", "-t", str(Dur), "-i", str(q)]
+    fc = "".join(f"[{i}:v]scale=1620:2880,zoompan=z='min(zoom+0.0007,1.07)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=99:s=1080x1920:fps=30,setsar=1,format=yuv420p,trim=duration={Dur}[v{i}];" for i in range(len(quadros)))
+    prev = "v0"
+    for i in range(1, len(quadros)):
+        fc += f"[{prev}][v{i}]xfade=transition=fade:duration={Fd}:offset={round(i*(Dur-Fd),2)}[x{i}];"; prev = f"x{i}"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args, "-filter_complex", fc.rstrip(";"), "-map", f"[{prev}]",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-movflags", "+faststart", str(dest / f"reels-{kit.name}.mp4")], check=True)
 shutil.rmtree(saida)
 zp = kit / f"kit-{kit.name}.zip"
 with zipfile.ZipFile(zp, "w", zipfile.ZIP_STORED) as z:
-    for f in sorted(arq.iterdir()): z.write(f, f.name)
+    for f in sorted(arq.rglob("*")):
+        if f.is_file():
+            rel = f.relative_to(arq)
+            z.write(f, ("estilo-1/" + str(rel)) if len(rel.parts) == 1 else str(rel).replace("e2/", "estilo-2/").replace("e3/", "estilo-3/"))
 shutil.copy(AQUI / "logo.jpg", kit / "logo.jpg")
 import html as H
 n_car = len(sorted(arq.glob("carrossel-*.jpg")))

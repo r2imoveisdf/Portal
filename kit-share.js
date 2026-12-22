@@ -1,7 +1,8 @@
-/* Portal R2 · botões "Salvar / postar" no celular.
-   No celular (Android e iPhone), abre a tela de compartilhar do aparelho com as imagens ou o vídeo:
-   dá para salvar em Fotos/Galeria ou mandar direto para Instagram, WhatsApp, Facebook, TikTok.
-   No computador, os botões continuam baixando os arquivos. Serve para todas as páginas de kit e de revista. */
+/* Portal R2 · páginas de kit e de revista.
+   - Kit: escolha de estilo (1 Clássico, 2 Claro, 3 Moderno), quando o kit tem os três.
+   - Kit no celular: "Salvar / postar" abre a tela de compartilhar do aparelho (Fotos, Instagram,
+     WhatsApp, Facebook, TikTok) e já copia a legenda. No computador, continua baixando.
+   - Revista: botão redondo de compartilhar o link. */
 (function () {
   var temArquivo = false;
   try {
@@ -30,9 +31,10 @@
     return;
   }
 
-  /* ---------- kit ---------- */
-  if (!temArquivo) return;           // computador ou navegador sem suporte: mantém os downloads
-  var cache = {};
+  /* ---------- kit: estilo escolhido ---------- */
+  var estilo = 1, botoes = [], cache = {};
+  var base = function (u) { return u.replace(/arquivos\/e[23]\//, 'arquivos/'); };
+  var doEstilo = function (u) { u = base(u); return estilo === 1 ? u : u.replace('arquivos/', 'arquivos/e' + estilo + '/'); };
   function pegar(url) {
     if (!cache[url]) cache[url] = fetch(url).then(function (r) { return r.blob(); }).then(function (b) {
       var nome = url.split('/').pop();
@@ -40,15 +42,31 @@
     });
     return cache[url];
   }
-  function legenda(id) { var el = document.getElementById(id); return el ? el.textContent : ''; }
+  function prepararTudo() { if (temArquivo) botoes.forEach(function (b) { b._urls().forEach(pegar); }); }
 
-  // botão: arquivos + legenda copiada antes (o Instagram não recebe texto junto com a foto)
-  function botao(rotulo, urls, idLegenda) {
+  function aplicarEstilo(n) {
+    estilo = n;
+    document.querySelectorAll('[src*="arquivos/"],[poster*="arquivos/"],a[href*="arquivos/"]').forEach(function (el) {
+      ['src', 'poster', 'href'].forEach(function (at) {
+        var v = el.getAttribute(at); if (v && v.indexOf('arquivos/') >= 0) el.setAttribute(at, doEstilo(v));
+      });
+    });
+    var v = document.querySelector('#reels video'); if (v) v.load();
+    document.querySelectorAll('.estilos button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.e === n)); });
+    try { localStorage.setItem('r2-kit-estilo', String(n)); } catch (e) {}
+    prepararTudo();
+  }
+
+  /* ---------- kit no celular: Salvar / postar ---------- */
+  function legenda(id) { var el = document.getElementById(id); return el ? el.textContent : ''; }
+  // arquivos do estilo atual + legenda copiada antes (o Instagram não recebe texto junto com a foto)
+  function botao(rotulo, urlsBase, idLegenda) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'btn dl'; b.textContent = rotulo;
+    b._urls = function () { return urlsBase.map(doEstilo); };
     b.addEventListener('click', function () {
       if (idLegenda && navigator.clipboard) navigator.clipboard.writeText(legenda(idLegenda)).catch(function () {});
-      Promise.all(urls.map(pegar)).then(function (files) {
+      Promise.all(b._urls().map(pegar)).then(function (files) {
         if (!navigator.canShare({ files: files })) throw new Error('sem suporte');
         return navigator.share({ files: files });
       }).then(function () {
@@ -58,28 +76,45 @@
         aviso('Não deu para abrir. Toque e segure a imagem para salvar.');
       });
     });
-    urls.forEach(pegar);             // já deixa os arquivos prontos para o toque ser instantâneo
+    botoes.push(b);
     return b;
   }
-
-  // carrossel
-  var imgs = Array.prototype.map.call(document.querySelectorAll('#car img'), function (i) { return i.getAttribute('src'); });
-  var bc = document.querySelector('#carrossel .btns');
-  if (bc && imgs.length) {
-    bc.insertBefore(botao('Salvar / postar carrossel (' + imgs.length + ' fotos)', imgs, 'l-ig'), bc.firstChild);
+  if (temArquivo) {
+    var imgs = Array.prototype.map.call(document.querySelectorAll('#car img'), function (i) { return base(i.getAttribute('src')); });
+    var bc = document.querySelector('#carrossel .btns');
+    if (bc && imgs.length) bc.insertBefore(botao('Salvar / postar carrossel (' + imgs.length + ' fotos)', imgs, 'l-ig'), bc.firstChild);
+    document.querySelectorAll('a.btn.dl[download]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (/\.zip$/.test(href)) { if (toque) a.style.display = 'none'; return; }   // .zip não abre no celular
+      var leg = /reels/.test(href) ? 'l-tt' : (/post-/.test(href) ? 'l-ig' : null);
+      a.replaceWith(botao(a.textContent.replace(/^Baixar/, 'Salvar / postar'), [base(href)], leg));
+    });
+    var zipNav = document.querySelector('nav.tabs a[href$=".zip"]');
+    if (zipNav && toque) zipNav.style.display = 'none';
+    var hint = document.querySelector('#carrossel .hint');
+    if (hint) hint.insertAdjacentHTML('beforeend', ' <b>No celular:</b> toque em "Salvar / postar" e escolha Salvar imagens, Instagram ou WhatsApp. A legenda já vai copiada.');
   }
-  // post, stories, vídeo: troca o "Baixar" por "Salvar / postar"
-  document.querySelectorAll('a.btn.dl[download]').forEach(function (a) {
-    var href = a.getAttribute('href');
-    if (/\.zip$/.test(href)) { if (toque) a.style.display = 'none'; return; }   // .zip não abre no celular
-    var leg = /reels/.test(href) ? 'l-tt' : (/post-/.test(href) ? 'l-ig' : null);
-    var rot = a.textContent.replace(/^Baixar/, 'Salvar / postar');
-    a.replaceWith(botao(rot, [href], leg));
-  });
-  var zipNav = document.querySelector('nav.tabs a[href$=".zip"]');
-  if (zipNav && toque) zipNav.style.display = 'none';
 
-  // dica no topo do carrossel
-  var hint = document.querySelector('#carrossel .hint');
-  if (hint) hint.insertAdjacentHTML('beforeend', ' <b>No celular:</b> toque em "Salvar / postar" e escolha Salvar imagens, Instagram ou WhatsApp. A legenda já vai copiada.');
+  /* ---------- seletor de estilo (kits com 3 estilos) ---------- */
+  if (document.body.dataset.estilos === '3') {
+    var css = document.createElement('style');
+    css.textContent = '.estilos{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px 20px 4px}' +
+      '.estilos span{width:100%;text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9a7a2e;font-weight:600}' +
+      '.estilos button{font:600 14px Montserrat,system-ui,sans-serif;padding:10px 16px;border-radius:22px;border:1px solid #0e2340;background:#fff;color:#0e2340;cursor:pointer;display:flex;gap:8px;align-items:center}' +
+      '.estilos button i{width:14px;height:14px;border-radius:50%;display:inline-block}' +
+      '.estilos button[aria-pressed=true]{background:#0e2340;color:#fff}';
+    document.head.appendChild(css);
+    var box = document.createElement('div'); box.className = 'estilos';
+    box.innerHTML = '<span>Escolha o estilo das artes</span>' +
+      '<button type="button" data-e="1"><i style="background:linear-gradient(135deg,#0e2340 50%,#c9a24a 50%)"></i>1 · Clássico</button>' +
+      '<button type="button" data-e="2"><i style="background:linear-gradient(135deg,#f3ede2 50%,#0e2340 50%);border:1px solid #0e2340"></i>2 · Claro</button>' +
+      '<button type="button" data-e="3"><i style="background:linear-gradient(135deg,#c9a24a 50%,#0e2340 50%)"></i>3 · Moderno</button>';
+    box.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) aplicarEstilo(+b.dataset.e); });
+    var nav = document.querySelector('nav.tabs');
+    if (nav) nav.insertAdjacentElement('afterend', box); else document.querySelector('main').prepend(box);
+    var salvo = 1; try { salvo = +(new URLSearchParams(location.search).get('estilo') || localStorage.getItem('r2-kit-estilo') || 1); } catch (e) {}
+    aplicarEstilo([1, 2, 3].indexOf(salvo) >= 0 ? salvo : 1);
+  } else {
+    prepararTudo();
+  }
 })();
