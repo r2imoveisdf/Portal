@@ -115,5 +115,14 @@
   "corretor": "16f9fda60540",
   "nome": "Apartamento Sabiá",
   "tipo": "revista"
+ },
+ {
+  "id": "6737856128319452158",
+  "slug": "lv-31-ligia-valois",
+  "data": "2026-12-22",
+  "status": "enviado",
+  "tentativas": 1,
+  "codigo": "AP1318_RRIMB",
+  "corretor": "16f9fda60540"
  }
 ]
