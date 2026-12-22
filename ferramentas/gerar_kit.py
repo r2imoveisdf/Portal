@@ -197,7 +197,8 @@ else:
     fb2 = proxima()
 fb3 = proxima()
 frase = (base.get("titulo") or "").strip() or f'{d["suites"]} · {d["area"]}'
-lista_b = (f'<div class="kick">Condomínio</div><h2>Lazer <i>completo</i></h2><div class="chips" style="gap:12px">'
+cond_ = base.get("condominio") or {}
+lista_b = (f'<div class="kick">{cond_.get("kick") or "Condomínio"}</div><h2>{cond_.get("titulo") or "Lazer <i>completo</i>"}</h2><div class="chips" style="gap:12px">'
            + "".join(f"<span style='font-size:27px;padding:8px 20px'>{x}</span>" for x in d["lazer"][:8]) + '</div>') if d["lazer"] else (
            f'<div class="kick">Destaques</div><h2>Feito para <i>receber</i></h2><ul class="l">' + "".join(f"<li>{x}</li>" for x in d["destaques"]) + '</ul>')
 CARDS["stories-03"] = (SW, SH, f'''<div class="bg" style="background-image:url({foto(fb1)})"></div><div class="shade"></div><img class="wmc" src="{MARCA}" style="--wy:{int((.22 if MY else .40)*100)}%">

@@ -432,7 +432,7 @@ def processar(envio_id, c, pedidos, teste=False):
         codigo = anuncio.get("codigo") or hashlib.sha1(url.encode()).hexdigest()[:8]
         ch = hashlib.sha256(c["email"].lower().encode()).hexdigest()[:12]
         base = slugify(anuncio.get("condominio_nome") or anuncio.get("titulo"))
-        slug = escolher_slug(base, codigo, ch, c["nome"].split()[0], pedidos)
+        slug = (anterior or {}).get("slug") or escolher_slug(base, codigo, ch, c["nome"].split()[0], pedidos)   # refazer mantém o mesmo link
         reg.update(slug=slug, codigo=codigo, corretor=ch, link=url)
         pasta = pathlib.Path("/tmp/fotos") / slug
         fotos_ok = baixar_fotos(im, url, pasta)
