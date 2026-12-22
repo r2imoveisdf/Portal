@@ -129,8 +129,8 @@
   "id": "6737906928313816688",
   "slug": "casa-a-venda-setor-habitacional-vicente-",
   "data": "2026-12-22",
-  "status": "enviado",
-  "tentativas": 1,
+  "status": "tentar de novo",
+  "tentativas": 0,
   "codigo": "CA1386_RRIMB",
   "corretor": "16f9fda60540"
  }

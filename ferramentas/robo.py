@@ -287,7 +287,7 @@ def problemas(d, fotos_ok):
 def slugify(t):
     t = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()
     t = re.sub(r"^(residencial|edificio|condominio|ed\.?|cond\.?)\s+", "", t.strip())
-    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:40] or "imovel"
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:40].strip("-") or "imovel"
 
 
 def escolher_slug(base, codigo, ch_corretor, primeiro_nome, pedidos):
