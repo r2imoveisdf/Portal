@@ -87,26 +87,33 @@ body.s1080x1920.reel .txt{background:#fff;padding:40px 44px}
 .brand{background:#0e2340;padding:34px 40px;border-radius:4px;width:360px}
 .txt .small[style*="c9a24a"]{color:#b08a36!important}
 [style*="e6ecf5"]{color:#8a93a3!important}
-""", 3: FF("Oswald", "oswald-latin-500-normal.woff2", 500) + FF("Oswald", "oswald-latin-600-normal.woff2", 600) + """
-body{background:#0b1a33}
-.shade{background:linear-gradient(180deg,rgba(6,14,30,.88) 0,rgba(6,14,30,.55) 30%,rgba(6,14,30,0) 55%,rgba(6,14,30,0) 80%,rgba(6,14,30,.55) 100%)}
-.txt{top:110px;bottom:auto!important;left:70px;right:70px}
-.kick{color:#fff;opacity:.85;font-size:24px;letter-spacing:.35em;display:flex;align-items:center;gap:18px}
-.kick::before{content:"";width:56px;height:3px;background:#c9a24a;flex:none}
-h1,h2{font-family:Oswald;font-weight:600;text-transform:uppercase;letter-spacing:.01em;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.35)}
-h1{font-size:112px!important;line-height:.98}h2{font-size:80px!important;line-height:1}
-h1 i,h2 i{font-style:normal;color:#fff;font-weight:500}
-.chips span{border:0;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);font-weight:600}
-.price{color:#fff;font-family:Oswald;font-weight:500;font-size:84px!important;letter-spacing:.02em}
-.tag{top:auto!important;bottom:118px;left:70px;right:auto;background:none;border:2px solid #fff;color:#fff}
-.num{top:auto;bottom:118px;right:70px;background:none;border:1px solid rgba(255,255,255,.6)}
-.foot{background:rgba(6,14,30,.85)}
+""", 3: FF("Outfit", "outfit-latin-200-normal.woff2", 200) + FF("Outfit", "outfit-latin-300-normal.woff2", 300) + """
+/* Moderno: só a escrita sobre a foto, sem faixa nem fundo (cor do texto segue a luz da foto) */
+body{background:#0b1a33;--c:#fff;--sh:0 2px 18px rgba(0,0,0,.45)}
+body.luz{--c:#0e2340;--sh:0 1px 14px rgba(255,255,255,.55)}
+.shade{background:linear-gradient(180deg,rgba(6,14,30,.35) 0,rgba(6,14,30,0) 45%)}
+body.luz .shade{background:linear-gradient(180deg,rgba(255,255,255,.28) 0,rgba(255,255,255,0) 45%)}
+.txt{top:150px;bottom:auto!important;left:80px;right:80px;color:var(--c);text-shadow:var(--sh)}
+.kick{color:var(--c);font-weight:600;font-size:26px;letter-spacing:.3em;opacity:.9}
+h1,h2{font-family:Outfit;font-weight:200;text-transform:uppercase;letter-spacing:-.045em;color:var(--c);margin-bottom:22px}
+h1{font-size:132px!important;line-height:.92}h2{font-size:92px!important;line-height:.95}
+h1 i,h2 i{font-style:normal;color:var(--c);font-weight:300}
+.chips{gap:0}.chips span{border:0;background:none;padding:0;color:var(--c);font-weight:700;font-size:32px!important;letter-spacing:.1em}
+.chips span+span::before{content:"|";margin:0 18px;font-weight:400}
+.chips[style*="gap:12px"]{display:grid;grid-template-columns:1fr 1fr;gap:6px 30px!important}
+.chips[style*="gap:12px"] span::before{content:none!important}
+.price{display:inline-block;color:var(--c);font-family:Montserrat,Mont;font-weight:700;font-size:58px!important;border:2px solid var(--c);border-radius:14px;padding:12px 26px;margin-top:30px}
+ul.l{color:var(--c);font-weight:700;letter-spacing:.06em;font-size:30px}ul.l li::before{content:"";}
+ul.l li+li::before{content:""}
+.tag{top:auto!important;bottom:120px;left:80px;right:auto;background:none;border:2px solid var(--c);color:var(--c)}
+.num{top:auto;bottom:120px;right:80px;background:none;color:var(--c);border:1px solid var(--c)}
+.foot{background:none;color:var(--c);opacity:.9}.foot b{color:var(--c)}
 .split .ph{inset:0;height:auto}
-.split .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,30,.9) 0,rgba(6,14,30,.6) 38%,rgba(6,14,30,0) 62%)}
-.split .ph2{top:auto;bottom:200px;right:70px;width:380px;height:250px;border:4px solid #fff;border-radius:6px}
-ul.l{color:#fff;font-weight:600}ul.l li::before{content:"—  ";color:#c9a24a}
-.small{color:#dfe6f0}.cta{background:#fff;color:#0e2340}
-body.s1080x1920 .txt{top:220px}
+.split .ph2{top:auto;bottom:200px;right:80px;width:360px;height:240px;border:3px solid #fff;border-radius:6px}
+.small{color:var(--c)}.cta{background:var(--c);color:#fff;text-shadow:none}
+body:not(.luz) .cta{color:#0e2340}
+.txt .small[style*="c9a24a"]{color:var(--c)!important}
+body.s1080x1920 .txt{top:260px}
 .brand{top:auto;bottom:260px;width:320px}
 """}
 def foot():
@@ -169,6 +176,14 @@ for i,(n,kick,tit) in enumerate(d["reels"],start=1):
 <img class="logo" src="{MARCA}" style="top:120px;width:130px;height:130px">
 <div class="txt" style="--b:300px"><div class="kick">{kick}</div><h2 style="font-size:104px">{tit}</h2></div>{foot()}''')
 
+import re as _re
+from PIL import Image as _Img
+def claro(body):
+    m = _re.search(r"url\((file://[^)]+\.jpg)\)", body)
+    if not m: return False
+    im = _Img.open(m.group(1)[7:]).convert("L"); W_, H_ = im.size
+    reg = im.crop((0, int(H_ * .08), W_, int(H_ * .45))).resize((64, 64))
+    return sum(reg.getdata()) / 4096 > 128
 html = lambda w, h, body, tema, extra: (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>:root{{--w:{w}px;--h:{h}px}}{CSS}{TEMAS[tema]}</style></head>'
                                         f'<body class="s{w}x{h} {extra}">{body}</body></html>')
 with sync_playwright() as pw:
@@ -177,7 +192,7 @@ with sync_playwright() as pw:
         pasta = saida / f"e{tema}"; pasta.mkdir(parents=True, exist_ok=True)
         for nome, (w, h, body) in CARDS.items():
             pg = nav.new_page(viewport={"width": w, "height": h})
-            tmp = pasta / f"_{nome}.html"; tmp.write_text(html(w, h, body, tema, "reel" if nome.startswith("_reel") else ""), encoding="utf-8")
+            tmp = pasta / f"_{nome}.html"; tmp.write_text(html(w, h, body, tema, ("reel " if nome.startswith("_reel") else "") + ("luz" if tema == 3 and claro(body) else "")), encoding="utf-8")
             pg.goto(tmp.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
             pg.screenshot(path=str(pasta / f"{nome}.jpg"), type="jpeg", quality=90)
             tmp.unlink(); pg.close()
