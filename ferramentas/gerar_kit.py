@@ -55,7 +55,7 @@ p.lead{{font-size:34px;line-height:1.4;color:#e6ecf5;max-width:900px}}
 .split .txt{{bottom:var(--b,150px)}}
 ul.l{{list-style:none;padding:0;font-size:34px;line-height:1.7;color:#e6ecf5}}
 ul.l li::before{{content:"◆  ";color:#c9a24a}}
-.cta{{display:inline-block;margin-top:34px;background:#25d366;color:#0b2a17;font-weight:700;font-size:38px;padding:24px 40px;border-radius:20px}}
+.cta{{display:inline-flex;align-items:center;gap:16px;margin-top:34px;background:#25d366;color:#fff;font-weight:700;font-size:38px;padding:20px 36px;border-radius:20px;box-shadow:0 10px 26px rgba(37,211,102,.35);text-shadow:none}}
 .small{{font-size:28px;color:#a9b8cc;margin-top:22px;line-height:1.5}}
 """
 
@@ -80,8 +80,21 @@ h1 i,h2 i{font-style:normal;font-weight:500}
 .split .ph2{border:8px solid #fff;right:96px;border-radius:4px}
 ul.l{color:#24364f;display:inline-block;text-align:left;font-family:Jost}ul.l li::before{content:"—  ";color:#c9a24a}
 .small{color:#8a93a3}.cta{font-family:Jost;font-weight:500}
-body.s1080x1080 .bg{bottom:520px}
-body.s1080x1920 .bg{bottom:800px}
+/* capa, post e story 1: foto inteira com véu claro subindo de baixo, moldura fina dourada */
+body.capa .bg{inset:0;border-radius:0}
+body.capa .shade{display:block;background:linear-gradient(0deg,#fff 0,#fff 22%,rgba(255,255,255,.93) 34%,rgba(255,255,255,.55) 48%,rgba(255,255,255,0) 64%)}
+body.capa::after{content:"";position:absolute;inset:30px 30px 96px 30px;border:1.5px solid rgba(201,162,74,.85);pointer-events:none}
+body.capa .txt{bottom:150px!important}
+body.capa .kick{display:flex;align-items:center;justify-content:center;gap:20px;color:#6d7686}
+body.capa .kick::before,body.capa .kick::after{content:"";width:60px;height:1.5px;background:#c9a24a}
+body.capa h1,body.capa h2{font-size:104px!important;font-weight:300;line-height:1}
+body.capa h1::after,body.capa h2::after{display:none}
+body.capa .chips span{border:0;padding:0 4px;font-size:30px;color:#24364f;letter-spacing:.06em}
+body.capa .chips span+span::before{content:"·";margin-right:14px;color:#c9a24a}
+body.capa .price{margin-top:18px}
+body.capa .tag{top:66px;right:66px}
+body.s1080x1920.capa .txt{bottom:260px!important}
+body.s1080x1920.capa h1{font-size:118px!important}
 body.s1080x1920.reel .bg{bottom:56px}
 body.s1080x1920.reel .txt{background:#fff;padding:40px 44px}
 .brand{background:#0e2340;padding:34px 40px;border-radius:4px;width:360px}
@@ -109,13 +122,16 @@ ul.l li+li::before{content:""}
 .num{top:auto;bottom:120px;right:80px;background:none;color:var(--c);border:1px solid var(--c)}
 .foot{background:none;color:var(--c);opacity:.9}.foot b{color:var(--c)}
 .split .ph{inset:0;height:auto}
-.split .ph2{top:auto;bottom:200px;right:80px;width:360px;height:240px;border:3px solid #fff;border-radius:6px}
-.small{color:var(--c)}.cta{background:var(--c);color:#fff;text-shadow:none}
-body:not(.luz) .cta{color:#0e2340}
+.split .ph2{top:auto;bottom:200px;left:80px;right:auto;width:360px;height:240px;border:3px solid #fff;border-radius:6px}
+.wmc{top:auto!important;left:auto!important;bottom:190px;right:70px;transform:none;width:23%!important;opacity:.55}
+.small{color:var(--c)}
 .txt .small[style*="c9a24a"]{color:var(--c)!important}
 body.s1080x1920 .txt{top:260px}
 .brand{top:auto;bottom:260px;width:320px}
 """}
+WA = ('<svg viewBox="0 0 32 32" width="46" height="46" style="flex:none"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z" fill="#fff"/>'
+      '<path d="M16 5.4a10.6 10.6 0 0 0-9 16.2l.3.4-1 3.8 3.9-1 .4.2A10.6 10.6 0 1 0 16 5.4z" fill="#25d366"/>'
+      '<path d="M12.2 9.8c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.9c.2.2 2.6 4.2 6.5 5.7 3.2 1.3 3.9 1 4.6 1 .7-.1 2.3-.9 2.6-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5l-2.7-1.3c-.4-.1-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8l.6-.7.4-.6c.1-.3.1-.5 0-.7l-1.2-3.1z" fill="#fff"/></svg>')
 def foot():
     return f'<div class="foot"><span><b>{c["nome"]}</b> · {c["creci"]}</span><span>R2 Imóveis · CRECI 28126</span></div>'
 
@@ -143,7 +159,7 @@ CARDS[f"carrossel-{k:02d}"] = (W, H, f'''<img class="brand" src="{MARCA}"><div c
 <div class="txt" style="--b:150px"><div class="kick">{d["nome"]} · {d["local"]}</div><h2>Agende sua <i>visita</i></h2>
 <div class="price">{d["preco"]}</div>
 <div class="small">{d["area"]} · {d["suites"]} · {d["vagas"]}</div>
-<div class="cta">WhatsApp {c["whats"]}</div>
+<div class="cta">{WA}<span>WhatsApp {c["whats"]}</span></div>
 <div class="small">Revista completa do imóvel no link da bio</div>
 <div class="small" style="margin-top:14px;color:#c9a24a">@r2i.moveis · www.r2imoveisdf.com.br</div></div>{foot()}''')
 
@@ -166,7 +182,7 @@ CARDS["stories-02"] = (SW, SH, f'''<div class="split" style="--ph:1060px"><div c
 <img class="wm" src="{MARCA}" style="top:120px">
 <div class="txt" style="--b:200px"><div class="kick">Destaques</div><h2>Feito para <i>receber</i></h2>
 <ul class="l">{"".join(f"<li>{x}</li>" for x in d["destaques"])}</ul>
-<div class="cta">WhatsApp {c["whats"]}</div>
+<div class="cta">{WA}<span>WhatsApp {c["whats"]}</span></div>
 <div class="small" style="margin-top:18px;color:#c9a24a">@r2i.moveis · www.r2imoveisdf.com.br</div></div></div>{foot()}''')
 
 # Quadros do Reels (9:16)
@@ -192,7 +208,7 @@ with sync_playwright() as pw:
         pasta = saida / f"e{tema}"; pasta.mkdir(parents=True, exist_ok=True)
         for nome, (w, h, body) in CARDS.items():
             pg = nav.new_page(viewport={"width": w, "height": h})
-            tmp = pasta / f"_{nome}.html"; tmp.write_text(html(w, h, body, tema, ("reel " if nome.startswith("_reel") else "") + ("luz" if tema == 3 and claro(body) else "")), encoding="utf-8")
+            tmp = pasta / f"_{nome}.html"; tmp.write_text(html(w, h, body, tema, ("reel " if nome.startswith("_reel") else "") + ("luz " if tema == 3 and claro(body) else "") + ("capa" if nome in ("carrossel-01", "post-1080x1080", "stories-01") else "")), encoding="utf-8")
             pg.goto(tmp.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
             pg.screenshot(path=str(pasta / f"{nome}.jpg"), type="jpeg", quality=90)
             tmp.unlink(); pg.close()
