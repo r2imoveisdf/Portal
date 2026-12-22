@@ -138,7 +138,7 @@
     var box = document.createElement('div'); box.className = 'estilos';
     box.innerHTML = '<span>Escolha o estilo das artes</span>' +
       '<button type="button" data-e="1"><i style="background:linear-gradient(135deg,#0e2340 50%,#c9a24a 50%)"></i>1 · Clássico</button>' +
-      '<button type="button" data-e="2"><i style="background:linear-gradient(135deg,#fff 50%,#c9a24a 50%);border:1px solid #0e2340"></i>2 · Claro</button>' +
+      '<button type="button" data-e="2"><i style="background:linear-gradient(135deg,#0b1a33 50%,#e9e2d3 50%);border:1px solid #0e2340"></i>2 · Elegante</button>' +
       '<button type="button" data-e="3"><i style="background:linear-gradient(135deg,#0b1a33 50%,#fff 50%);border:1px solid #0e2340"></i>3 · Moderno</button>';
     box.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) aplicarEstilo(+b.dataset.e); });
     var nav = document.querySelector('nav.tabs');

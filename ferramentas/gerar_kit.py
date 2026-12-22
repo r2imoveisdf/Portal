@@ -61,45 +61,37 @@ ul.l li::before{{content:"◆  ";color:#c9a24a}}
 
 # ---------- estilos: 1 Clássico (azul e dourado), 2 Claro (editorial), 3 Moderno (faixas de cor) ----------
 FF = lambda nome, arq, peso: f"@font-face{{font-family:{nome};font-weight:{peso};src:url({(F/arq).as_uri()})}}"
-TEMAS = {1: "", 2: FF("Jost", "jost-latin-300-normal.woff2", 300) + FF("Jost", "jost-latin-500-normal.woff2", 500) + """
-body{background:#fff;color:#0e2340;font-family:Jost}
-.bg{inset:56px 56px var(--pb,560px) 56px;border-radius:4px}
-.shade{display:none}
-.tag{background:#fff;color:#0e2340;border:1px solid #0e2340;top:86px;right:86px;font-family:Jost;font-weight:500;letter-spacing:.3em}
-.txt{left:90px;right:90px;text-align:center}
-.kick{color:#8a93a3;font-family:Jost;font-weight:500;letter-spacing:.32em;font-size:24px}
-h1,h2{font-family:Jost;font-weight:300;letter-spacing:.01em;color:#0e2340}
-h1{font-size:92px!important;line-height:1.04}h2{font-size:68px!important;line-height:1.08}
-h1::after,h2::after{content:"";display:block;width:90px;height:2px;background:#c9a24a;margin:26px auto 0}
-h1 i,h2 i{font-style:normal;font-weight:500}
-.chips{justify-content:center}.chips span{border:1px solid #d5d9e0;color:#24364f;font-family:Jost;font-weight:500}
-.price{color:#0e2340;font-family:Jost;font-weight:500;font-size:70px!important}
-.foot{background:#fff;border-top:1px solid #e6e8ec;color:#8a93a3;font-family:Jost}.foot b{color:#0e2340;font-weight:500}
-.num{background:none;color:#8a93a3;top:86px;right:86px;font-family:Jost}
-.split .ph{left:56px;right:56px;top:56px;border-radius:4px}
-.split .ph2{border:8px solid #fff;right:96px;border-radius:4px}
-ul.l{color:#24364f;display:inline-block;text-align:left;font-family:Jost}ul.l li::before{content:"—  ";color:#c9a24a}
-.small{color:#8a93a3}.cta{font-family:Jost;font-weight:500}
-/* capa, post e story 1: foto inteira com véu claro subindo de baixo, moldura fina dourada */
-body.capa .bg{inset:0;border-radius:0}
-body.capa .shade{display:block;background:linear-gradient(0deg,#fff 0,#fff 22%,rgba(255,255,255,.93) 34%,rgba(255,255,255,.55) 48%,rgba(255,255,255,0) 64%)}
-body.capa::after{content:"";position:absolute;inset:30px 30px 96px 30px;border:1.5px solid rgba(201,162,74,.85);pointer-events:none}
-body.capa .txt{bottom:150px!important}
-body.capa .kick{display:flex;align-items:center;justify-content:center;gap:20px;color:#6d7686}
-body.capa .kick::before,body.capa .kick::after{content:"";width:60px;height:1.5px;background:#c9a24a}
-body.capa h1,body.capa h2{font-size:104px!important;font-weight:300;line-height:1}
-body.capa h1::after,body.capa h2::after{display:none}
-body.capa .chips span{border:0;padding:0 4px;font-size:30px;color:#24364f;letter-spacing:.06em}
-body.capa .chips span+span::before{content:"·";margin-right:14px;color:#c9a24a}
-body.capa .price{margin-top:18px}
-body.capa .tag{top:66px;right:66px}
-body.s1080x1920.capa .txt{bottom:260px!important}
-body.s1080x1920.capa h1{font-size:118px!important}
-body.s1080x1920.reel .bg{bottom:56px}
-body.s1080x1920.reel .txt{background:#fff;padding:40px 44px}
-.brand{background:#0e2340;padding:34px 40px;border-radius:4px;width:360px}
-.txt .small[style*="c9a24a"]{color:#b08a36!important}
-[style*="e6ecf5"]{color:#8a93a3!important}
+TEMAS = {1: "", 2: FF("Cinzel", "cinzel-latin-400-normal.woff2", 400) + FF("Cinzel", "cinzel-latin-500-normal.woff2", 500) + """
+/* Elegante: foto inteira, título centralizado no alto em letras romanas, assinatura R2 embaixo */
+body{background:#0b1a33}
+.bg{inset:0}
+.shade,body .shade{display:block;background:linear-gradient(180deg,rgba(5,12,26,.78) 0,rgba(5,12,26,.45) 26%,rgba(5,12,26,0) 50%,rgba(5,12,26,0) 72%,rgba(5,12,26,.7) 100%)}
+.tag{display:none}
+.txt{top:96px;bottom:auto!important;left:70px;right:70px;display:flex;flex-direction:column;align-items:center;text-align:center;text-shadow:0 2px 16px rgba(0,0,0,.35)}
+h1,h2{order:1;font-family:Cinzel;font-weight:400;letter-spacing:.05em;color:#fff;margin-bottom:14px}
+h1{font-size:96px!important;line-height:1.02}h2{font-size:70px!important;line-height:1.05}
+h1 i,h2 i{font-style:normal;color:#fff}
+.kick{order:2;display:flex;align-items:center;gap:22px;color:#e9e2d3;font-weight:500;font-size:24px;letter-spacing:.42em;margin:0 0 26px}
+.kick::before,.kick::after{content:"";width:70px;height:1px;background:rgba(255,255,255,.75)}
+.chips{order:3;justify-content:center;gap:0;border:1px solid rgba(255,255,255,.8);padding:16px 10px}
+.chips span{border:0;padding:0 26px;font-size:24px!important;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:#fff}
+.chips span+span{border-left:1px solid rgba(255,255,255,.6)}
+.price{order:4;font-family:Corm;font-style:italic;font-size:66px!important;color:#fff;margin-top:22px}
+ul.l{order:3;color:#fff;font-size:26px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;line-height:2}
+ul.l li::before{content:"";}
+.small{order:5;color:#e9e2d3}.cta{order:5}
+.split .ph{inset:0;height:auto}
+.split .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,26,.8) 0,rgba(5,12,26,.45) 30%,rgba(5,12,26,0) 55%,rgba(5,12,26,0) 75%,rgba(5,12,26,.65) 100%)}
+.split .ph2{display:none}
+.chips[style*="gap:12px"]{border:0;flex-wrap:wrap;max-width:880px}
+.chips[style*="gap:12px"] span{border:0!important;padding:6px 18px;font-size:22px!important}
+.wmc{top:auto!important;bottom:118px;width:17%!important;opacity:.95;filter:none}
+.num{top:auto;bottom:126px;right:64px;background:none;font-size:22px}
+.foot{background:none;color:rgba(255,255,255,.75)}.foot b{color:#fff}
+.brand{top:auto;bottom:250px;width:300px}
+body.s1080x1920 .txt{top:230px}
+body.s1080x1920 h1{font-size:110px!important}
+body.s1080x1920 .wmc{bottom:250px}
 """, 3: FF("Outfit", "outfit-latin-200-normal.woff2", 200) + FF("Outfit", "outfit-latin-300-normal.woff2", 300) + """
 /* Moderno: só a escrita sobre a foto, sem faixa nem fundo (cor do texto segue a luz da foto) */
 body{background:#0b1a33;--c:#fff;--sh:0 2px 18px rgba(0,0,0,.45)}
