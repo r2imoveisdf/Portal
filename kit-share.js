@@ -89,6 +89,11 @@
       var leg = /reels/.test(href) ? 'l-tt' : (/post-/.test(href) ? 'l-ig' : null);
       a.replaceWith(botao(a.textContent.replace(/^Baixar/, 'Salvar / postar'), [base(href)], leg));
     });
+    document.querySelectorAll('.row.st').forEach(function (r) {   // stories: as 2 telas de uma opção juntas
+      var u = Array.prototype.map.call(r.querySelectorAll('img'), function (i) { return base(i.getAttribute('src')); });
+      var bx = r.nextElementSibling;
+      if (bx && u.length) bx.insertBefore(botao('Salvar / postar opção ' + r.dataset.op + ' (' + u.length + ' telas)', u, null), bx.firstChild);
+    });
     var zipNav = document.querySelector('nav.tabs a[href$=".zip"]');
     if (zipNav && toque) zipNav.style.display = 'none';
     var hint = document.querySelector('#carrossel .hint');

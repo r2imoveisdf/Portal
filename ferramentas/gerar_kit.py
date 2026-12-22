@@ -96,8 +96,10 @@ body.s1080x1920 .wmc{bottom:250px}
 /* Moderno: só a escrita sobre a foto, sem faixa nem fundo (cor do texto segue a luz da foto) */
 body{background:#0b1a33;--c:#fff;--sh:0 2px 18px rgba(0,0,0,.45)}
 body.luz{--c:#0e2340;--sh:0 1px 14px rgba(255,255,255,.55)}
-.shade{background:linear-gradient(180deg,rgba(6,14,30,.35) 0,rgba(6,14,30,0) 45%)}
-body.luz .shade{background:linear-gradient(180deg,rgba(255,255,255,.28) 0,rgba(255,255,255,0) 45%)}
+.shade{background:linear-gradient(180deg,rgba(6,14,30,.55) 0,rgba(6,14,30,.35) 38%,rgba(6,14,30,0) 58%)}
+body.luz .shade{background:linear-gradient(180deg,rgba(255,255,255,.5) 0,rgba(255,255,255,.4) 38%,rgba(255,255,255,0) 58%)}
+body.luz{--sh:0 0 10px rgba(255,255,255,.9),0 0 24px rgba(255,255,255,.7)}
+.toque{left:80px!important;right:auto!important;bottom:200px!important;text-align:left!important;color:var(--c)!important;text-shadow:var(--sh);font-weight:600}
 .txt{top:150px;bottom:auto!important;left:80px;right:80px;color:var(--c);text-shadow:var(--sh)}
 .kick{color:var(--c);font-weight:600;font-size:26px;letter-spacing:.3em;opacity:.9}
 h1,h2{font-family:Outfit;font-weight:200;text-transform:uppercase;letter-spacing:-.045em;color:var(--c);margin-bottom:22px}
@@ -114,11 +116,14 @@ ul.l li+li::before{content:""}
 .num{top:auto;bottom:120px;right:80px;background:none;color:var(--c);border:1px solid var(--c)}
 .foot{background:none;color:var(--c);opacity:.9}.foot b{color:var(--c)}
 .split .ph{inset:0;height:auto}
+.split .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,30,.5) 0,rgba(6,14,30,.35) 40%,rgba(6,14,30,0) 60%)}
+body.luz .split .ph::after{background:linear-gradient(180deg,rgba(255,255,255,.5) 0,rgba(255,255,255,.45) 42%,rgba(255,255,255,0) 62%)}
 .split .ph2{top:auto;bottom:200px;left:80px;right:auto;width:360px;height:240px;border:3px solid #fff;border-radius:6px}
 .wmc{top:auto!important;left:auto!important;bottom:190px;right:70px;transform:none;width:23%!important;opacity:.55}
 .small{color:var(--c)}
 .txt .small[style*="c9a24a"]{color:var(--c)!important}
 body.s1080x1920 .txt{top:260px}
+body.s1080x1920 .split .ph2{bottom:290px}
 .brand{top:auto;bottom:260px;width:320px}
 """}
 WA = ('<svg viewBox="0 0 32 32" width="46" height="46" style="flex:none"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z" fill="#fff"/>'
@@ -169,13 +174,45 @@ CARDS["stories-01"] = (SW, SH, f'''<div class="bg" style="background-image:url({
 <div class="txt" style="--b:330px"><div class="kick">{d["local"]}</div><h1 style="font-size:130px">{d["nome"]}</h1>
 <div class="chips"><span>{d["area"]}</span><span>{d["suites"]}</span><span>{d["vagas"]}</span></div>
 <div class="price">{d["preco"]}</div></div>
-<div style="position:absolute;left:0;right:0;bottom:170px;text-align:center;font-size:32px;color:#e6ecf5;letter-spacing:.05em">Toque no link para ver a revista ↑</div>{foot()}''')
+<div class="toque" style="position:absolute;left:0;right:0;bottom:170px;text-align:center;font-size:32px;color:#e6ecf5;letter-spacing:.05em">Toque no link para ver a revista ↑</div>{foot()}''')
 CARDS["stories-02"] = (SW, SH, f'''<div class="split" style="--ph:1060px"><div class="ph" style="background-image:url({foto(d["story2"])})"></div><img class="wmc" src="{MARCA}" style="--wy:calc(var(--ph) * {MY or .5})">
 <img class="wm" src="{MARCA}" style="top:120px">
 <div class="txt" style="--b:200px"><div class="kick">Destaques</div><h2>Feito para <i>receber</i></h2>
 <ul class="l">{"".join(f"<li>{x}</li>" for x in d["destaques"])}</ul>
 <div class="cta">{WA}<span>WhatsApp {c["whats"]}</span></div>
 <div class="small" style="margin-top:18px;color:#c9a24a">@r2i.moveis · www.r2imoveisdf.com.br</div></div></div>{foot()}''')
+
+# Stories, opção 2 (duas telas que se completam, com outras fotos)
+usadas = {d["capa"], d["story2"]}
+pool = [d["post"]] + [x[0] for x in d["slides"]] + [x[1] for x in d["slides"] if x[1]] + [x[0] for x in d["reels"]] + [d["lazer_foto"]]
+def proxima():
+    for f_ in pool:
+        if f_ and f_ not in usadas:
+            usadas.add(f_); return f_
+    return d["capa"]
+fb1 = proxima()
+if d["lazer"] and d["lazer_foto"] not in usadas:   # tela de lazer leva a foto do condomínio
+    fb2 = d["lazer_foto"]; usadas.add(fb2)
+else:
+    fb2 = proxima()
+fb3 = proxima()
+frase = (base.get("titulo") or "").strip() or f'{d["suites"]} · {d["area"]}'
+lista_b = (f'<div class="kick">Condomínio</div><h2>Lazer <i>completo</i></h2><div class="chips" style="gap:12px">'
+           + "".join(f"<span style='font-size:27px;padding:8px 20px'>{x}</span>" for x in d["lazer"][:8]) + '</div>') if d["lazer"] else (
+           f'<div class="kick">Destaques</div><h2>Feito para <i>receber</i></h2><ul class="l">' + "".join(f"<li>{x}</li>" for x in d["destaques"]) + '</ul>')
+CARDS["stories-03"] = (SW, SH, f'''<div class="bg" style="background-image:url({foto(fb1)})"></div><div class="shade"></div><img class="wmc" src="{MARCA}" style="--wy:{int((.22 if MY else .40)*100)}%">
+<img class="logo" src="{MARCA}" style="top:120px"><div class="tag" style="top:156px">À VENDA</div>
+<div class="txt" style="--b:330px"><div class="kick">{d["nome"]} · {d["local"]}</div><h2 style="font-size:96px">{frase}</h2>
+<div class="chips"><span>{d["area"]}</span><span>{d["suites"]}</span><span>{d["vagas"]}</span></div></div>
+<div class="toque" style="position:absolute;left:0;right:0;bottom:170px;text-align:center;font-size:32px;color:#e6ecf5;letter-spacing:.05em">Toque para ver mais →</div>{foot()}''')
+CARDS["stories-04"] = (SW, SH, f'''<div class="split" style="--ph:860px"><div class="ph" style="background-image:url({foto(fb2)})"></div><img class="wmc" src="{MARCA}" style="--wy:calc(var(--ph) * {MY or .5})">
+<div class="ph2" style="background-image:url({foto(fb3)})"></div>
+<img class="wm" src="{MARCA}" style="top:120px">
+<div class="txt" style="--b:270px">{lista_b}
+<div class="price" style="margin-top:26px">{d["preco"]}</div>
+<div class="cta">{WA}<span>WhatsApp {c["whats"]}</span></div>
+</div></div>
+<div class="toque" style="position:absolute;left:0;right:0;bottom:170px;text-align:center;font-size:32px;color:#e6ecf5;letter-spacing:.05em">Toque no link para ver a revista ↑</div>{foot()}''')
 
 # Quadros do Reels (9:16)
 for i,(n,kick,tit) in enumerate(d["reels"],start=1):
@@ -200,7 +237,7 @@ with sync_playwright() as pw:
         pasta = saida / f"e{tema}"; pasta.mkdir(parents=True, exist_ok=True)
         for nome, (w, h, body) in CARDS.items():
             pg = nav.new_page(viewport={"width": w, "height": h})
-            tmp = pasta / f"_{nome}.html"; tmp.write_text(html(w, h, body, tema, ("reel " if nome.startswith("_reel") else "") + ("luz " if tema == 3 and claro(body) else "") + ("capa" if nome in ("carrossel-01", "post-1080x1080", "stories-01") else "")), encoding="utf-8")
+            tmp = pasta / f"_{nome}.html"; tmp.write_text(html(w, h, body, tema, ("reel " if nome.startswith("_reel") else "") + ("luz " if tema == 3 and claro(body) else "") + ("capa" if nome in ("carrossel-01", "post-1080x1080", "stories-01", "stories-03") else "")), encoding="utf-8")
             pg.goto(tmp.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
             pg.screenshot(path=str(pasta / f"{nome}.jpg"), type="jpeg", quality=90)
             tmp.unlink(); pg.close()
