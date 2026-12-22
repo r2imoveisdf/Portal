@@ -60,50 +60,54 @@ ul.l li::before{{content:"◆  ";color:#c9a24a}}
 """
 
 # ---------- estilos: 1 Clássico (azul e dourado), 2 Claro (editorial), 3 Moderno (faixas de cor) ----------
-TEMAS = {1: "", 2: """
-body{background:#f3ede2;color:#0e2340}
-.bg{inset:44px 44px var(--pb,540px) 44px;border-radius:26px}
+FF = lambda nome, arq, peso: f"@font-face{{font-family:{nome};font-weight:{peso};src:url({(F/arq).as_uri()})}}"
+TEMAS = {1: "", 2: FF("Jost", "jost-latin-300-normal.woff2", 300) + FF("Jost", "jost-latin-500-normal.woff2", 500) + """
+body{background:#fff;color:#0e2340;font-family:Jost}
+.bg{inset:56px 56px var(--pb,560px) 56px;border-radius:4px}
 .shade{display:none}
-.tag{background:#0e2340;color:#fff;border-color:#0e2340;top:76px;right:76px}
-.kick{color:#9a7a2e}
-h1,h2{font-family:Mont;font-weight:700;letter-spacing:-.02em;color:#0e2340}
-h1{font-size:84px!important;line-height:1.02}h2{font-size:64px!important;line-height:1.06}
-h1 i,h2 i{font-family:Corm;font-weight:600;font-size:1.15em;color:#b08a36}
-.chips span{border-color:#0e2340;color:#0e2340}
-.price{color:#0e2340;font-family:Mont;font-weight:700;font-size:72px!important}
-.foot{background:#e7ddca;color:#5b6b80}.foot b{color:#0e2340}
-.num{background:#0e2340;color:#fff;top:76px;right:76px}
-.split .ph{left:44px;right:44px;top:44px;border-radius:26px}
-.split .ph2{border-color:#f3ede2;right:84px}
-ul.l{color:#24364f}ul.l li::before{color:#b08a36}
-.small{color:#5b6b80}p.lead{color:#24364f}
-.txt{left:76px;right:76px}
-body.s1080x1080 .bg{bottom:500px}
-body.s1080x1920 .bg{bottom:760px}
-body.s1080x1920.reel .bg{bottom:44px}
-.brand{background:#0e2340;padding:34px 40px;border-radius:26px;width:360px}
-body.s1080x1920.reel .txt{background:#f3ede2;border-radius:22px;padding:34px 40px;left:76px;right:76px}
-""", 3: """
+.tag{background:#fff;color:#0e2340;border:1px solid #0e2340;top:86px;right:86px;font-family:Jost;font-weight:500;letter-spacing:.3em}
+.txt{left:90px;right:90px;text-align:center}
+.kick{color:#8a93a3;font-family:Jost;font-weight:500;letter-spacing:.32em;font-size:24px}
+h1,h2{font-family:Jost;font-weight:300;letter-spacing:.01em;color:#0e2340}
+h1{font-size:92px!important;line-height:1.04}h2{font-size:68px!important;line-height:1.08}
+h1::after,h2::after{content:"";display:block;width:90px;height:2px;background:#c9a24a;margin:26px auto 0}
+h1 i,h2 i{font-style:normal;font-weight:500}
+.chips{justify-content:center}.chips span{border:1px solid #d5d9e0;color:#24364f;font-family:Jost;font-weight:500}
+.price{color:#0e2340;font-family:Jost;font-weight:500;font-size:70px!important}
+.foot{background:#fff;border-top:1px solid #e6e8ec;color:#8a93a3;font-family:Jost}.foot b{color:#0e2340;font-weight:500}
+.num{background:none;color:#8a93a3;top:86px;right:86px;font-family:Jost}
+.split .ph{left:56px;right:56px;top:56px;border-radius:4px}
+.split .ph2{border:8px solid #fff;right:96px;border-radius:4px}
+ul.l{color:#24364f;display:inline-block;text-align:left;font-family:Jost}ul.l li::before{content:"—  ";color:#c9a24a}
+.small{color:#8a93a3}.cta{font-family:Jost;font-weight:500}
+body.s1080x1080 .bg{bottom:520px}
+body.s1080x1920 .bg{bottom:800px}
+body.s1080x1920.reel .bg{bottom:56px}
+body.s1080x1920.reel .txt{background:#fff;padding:40px 44px}
+.brand{background:#0e2340;padding:34px 40px;border-radius:4px;width:360px}
+.txt .small[style*="c9a24a"]{color:#b08a36!important}
+[style*="e6ecf5"]{color:#8a93a3!important}
+""", 3: FF("Oswald", "oswald-latin-500-normal.woff2", 500) + FF("Oswald", "oswald-latin-600-normal.woff2", 600) + """
 body{background:#0b1a33}
-.shade{background:linear-gradient(180deg,rgba(8,18,36,.15) 0,rgba(8,18,36,.05) 40%,rgba(8,18,36,.55) 100%)}
-.tag{top:auto!important;bottom:120px;right:56px;background:#c9a24a;color:#0e2340;border-color:#c9a24a}
-.txt{top:96px;bottom:auto!important;left:56px;right:auto;max-width:80%;background:#c9a24a;color:#0e2340;padding:40px 46px 44px;border-radius:0 0 46px 0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.kick{color:#0e2340;opacity:.75}
-h1,h2{font-family:Mont;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;color:#0e2340}
-h1{font-size:76px!important;line-height:1}h2{font-size:58px!important;line-height:1.04}
-h1 i,h2 i{color:#fff;font-style:normal}
-.chips span{border-color:#0e2340;color:#0e2340;font-weight:600}
-.price{color:#0e2340;font-family:Mont;font-weight:700;font-size:66px!important}
-.foot{background:#c9a24a;color:#0e2340}.foot b{color:#0e2340}
-.num{top:auto;bottom:120px;right:56px;background:#0e2340}
+.shade{background:linear-gradient(180deg,rgba(6,14,30,.88) 0,rgba(6,14,30,.55) 30%,rgba(6,14,30,0) 55%,rgba(6,14,30,0) 80%,rgba(6,14,30,.55) 100%)}
+.txt{top:110px;bottom:auto!important;left:70px;right:70px}
+.kick{color:#fff;opacity:.85;font-size:24px;letter-spacing:.35em;display:flex;align-items:center;gap:18px}
+.kick::before{content:"";width:56px;height:3px;background:#c9a24a;flex:none}
+h1,h2{font-family:Oswald;font-weight:600;text-transform:uppercase;letter-spacing:.01em;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+h1{font-size:112px!important;line-height:.98}h2{font-size:80px!important;line-height:1}
+h1 i,h2 i{font-style:normal;color:#fff;font-weight:500}
+.chips span{border:0;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);font-weight:600}
+.price{color:#fff;font-family:Oswald;font-weight:500;font-size:84px!important;letter-spacing:.02em}
+.tag{top:auto!important;bottom:118px;left:70px;right:auto;background:none;border:2px solid #fff;color:#fff}
+.num{top:auto;bottom:118px;right:70px;background:none;border:1px solid rgba(255,255,255,.6)}
+.foot{background:rgba(6,14,30,.85)}
 .split .ph{inset:0;height:auto}
-.split .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,36,0) 50%,rgba(8,18,36,.5) 100%)}
-.split .ph2{top:auto;bottom:220px;left:56px;right:auto;width:360px;height:240px;border-color:#c9a24a}
-ul.l{color:#0e2340;font-weight:600;font-size:31px}ul.l li::before{color:#fff}
-.small{color:#24364f}.cta{background:#0e2340;color:#fff}
-body.s1080x1920 .txt{top:200px}
-.brand{top:auto;bottom:240px;width:340px}
-.txt .small[style*="c9a24a"]{color:#0e2340!important}
+.split .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,30,.9) 0,rgba(6,14,30,.6) 38%,rgba(6,14,30,0) 62%)}
+.split .ph2{top:auto;bottom:200px;right:70px;width:380px;height:250px;border:4px solid #fff;border-radius:6px}
+ul.l{color:#fff;font-weight:600}ul.l li::before{content:"—  ";color:#c9a24a}
+.small{color:#dfe6f0}.cta{background:#fff;color:#0e2340}
+body.s1080x1920 .txt{top:220px}
+.brand{top:auto;bottom:260px;width:320px}
 """}
 def foot():
     return f'<div class="foot"><span><b>{c["nome"]}</b> · {c["creci"]}</span><span>R2 Imóveis · CRECI 28126</span></div>'
