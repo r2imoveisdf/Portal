@@ -95,6 +95,37 @@
     if (hint) hint.insertAdjacentHTML('beforeend', ' <b>No celular:</b> toque em "Salvar / postar" e escolha Salvar imagens, Instagram ou WhatsApp. A legenda já vai copiada.');
   }
 
+  /* ---------- computador: "Baixar tudo" monta o .zip do estilo escolhido na hora ---------- */
+  function lista() {
+    var u = Array.prototype.map.call(document.querySelectorAll('#car img'), function (i) { return i.getAttribute('src'); });
+    document.querySelectorAll('[src*="arquivos/"],[href*="arquivos/"]').forEach(function (el) {
+      var v = el.getAttribute('src') || el.getAttribute('href'); if (v && u.indexOf(v) < 0) u.push(v);
+    });
+    return u.filter(function (x) { return /\.(jpg|mp4)$/.test(x); });
+  }
+  function baixarTudo(ev) {
+    ev.preventDefault();
+    aviso('Preparando o arquivo…');
+    var carregar = window.JSZip ? Promise.resolve() : new Promise(function (ok, erro) {
+      var s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+      s.onload = ok; s.onerror = erro; document.head.appendChild(s);
+    });
+    carregar.then(function () {
+      var z = new JSZip();
+      return Promise.all(lista().map(function (u) {
+        return fetch(u).then(function (r) { return r.blob(); }).then(function (b) { z.file(u.split('/').pop(), b); });
+      })).then(function () { return z.generateAsync({ type: 'blob' }); });
+    }).then(function (blob) {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = 'kit-' + location.pathname.split('/').filter(Boolean).pop() + '-estilo-' + estilo + '.zip';
+      document.body.appendChild(a); a.click(); a.remove();
+    }).catch(function () { aviso('Não deu para montar o arquivo. Baixe as imagens uma a uma.'); });
+  }
+  document.querySelectorAll('a[href$=".zip"]').forEach(function (a) {
+    if (toque) { a.style.display = 'none'; return; }
+    a.removeAttribute('download'); a.addEventListener('click', baixarTudo);
+  });
+
   /* ---------- seletor de estilo (kits com 3 estilos) ---------- */
   if (document.body.dataset.estilos === '3') {
     var css = document.createElement('style');

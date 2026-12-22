@@ -200,12 +200,8 @@ for tema in (1, 2, 3):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args, "-filter_complex", fc.rstrip(";"), "-map", f"[{prev}]",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-movflags", "+faststart", str(dest / f"reels-{kit.name}.mp4")], check=True)
 shutil.rmtree(saida)
-zp = kit / f"kit-{kit.name}.zip"
-with zipfile.ZipFile(zp, "w", zipfile.ZIP_STORED) as z:
-    for f in sorted(arq.rglob("*")):
-        if f.is_file():
-            rel = f.relative_to(arq)
-            z.write(f, ("estilo-1/" + str(rel)) if len(rel.parts) == 1 else str(rel).replace("e2/", "estilo-2/").replace("e3/", "estilo-3/"))
+# o .zip é montado no próprio navegador (kit-share.js), para não ocupar espaço no site
+for velho in kit.glob("kit-*.zip"): velho.unlink()
 shutil.copy(AQUI / "logo.jpg", kit / "logo.jpg")
 import html as H
 n_car = len(sorted(arq.glob("carrossel-*.jpg")))
