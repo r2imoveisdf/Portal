@@ -450,6 +450,7 @@ def processar(envio_id, c, pedidos, teste=False):
             raise Recusa("Pedido de revista · fotos não aceitas",
                          "Recebemos seu pedido, mas as fotos desse anúncio têm marca de outra imobiliária, e a revista só "
                          "é gerada com fotos da R2 Imóveis. Fale com a R2 para ajustar o anúncio.")
+        reg.update(nome=d["nome"], tipo="revista")
         d["corretor"] = {"nome": c["nome"], "creci": c["creci"] or "CRECI-DF", "whats": c["whats"]}
         d["captador"] = CAPTADOR
         jarq = pathlib.Path(f"/tmp/{slug}.json"); jarq.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")

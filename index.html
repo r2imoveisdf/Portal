@@ -55,6 +55,20 @@ h2{font-weight:300;font-size:13px;letter-spacing:.3em;text-transform:uppercase;c
 .item i{font-style:normal;width:40px;height:40px;border-radius:10px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;flex:none}
 .item b{display:block;font-weight:600;font-size:15px}.item span{font-size:12.5px;color:#a9b8cc}
 .item.off{opacity:.55;pointer-events:none}
+/* aviso de envio */
+.aviso{display:flex;gap:14px;align-items:flex-start;background:#1f6b45;border:1px solid #3fbf7f;border-radius:14px;padding:16px 18px;margin:0 auto 22px;max-width:1120px}
+.aviso b{display:block;font-size:16px}.aviso p{margin:4px 0 0;font-size:13.5px;color:#d8f3e4}
+.aviso button{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+/* seus pedidos */
+.ped{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:900px){.ped{grid-template-columns:1fr 1fr}}
+.pi{display:flex;gap:12px;align-items:center;background:var(--navy2);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px}
+.pi .tx{flex:1;min-width:0}.pi b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pi span{font-size:12.5px;color:#a9b8cc}
+.pi a{color:var(--navy);background:var(--gold);text-decoration:none;font-weight:600;font-size:13px;padding:9px 12px;border-radius:9px;white-space:nowrap}
+.pi a.k{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.pi .prod{font-size:12.5px;color:var(--gold)}
+.vazio{font-size:13.5px;color:#a9b8cc;margin:0}
 footer{margin-top:auto;padding:40px 22px 26px;font-size:12px;color:#7f93ad;text-align:center}
 footer a{color:inherit}
 </style>
@@ -67,6 +81,7 @@ footer a{color:inherit}
 </header>
 
 <main class="wrap">
+<div class="aviso" id="aviso" hidden><div><b id="av-t"></b><p id="av-p"></p></div><button type="button" aria-label="Fechar" onclick="this.parentNode.hidden=true">×</button></div>
 <section id="meus" class="meus">
 <div class="mh"><div><b id="m-tit">Seus dados de corretor</b><p class="mini" id="m-info">Preencha uma vez. Os pedidos de avaliação e de revista já vão abrir com seus dados.</p></div><button type="button" class="btn" id="m-edit" hidden>Alterar dados</button></div>
 <form id="m-form">
@@ -83,6 +98,12 @@ footer a{color:inherit}
 <a class="etapa" id="lk-aval" href="https://form.jotform.com/263513003722041"><span class="n">1</span><small>Antes da captação</small><b>Pedir avaliação</b><span>Diagnóstico de Valor em PDF no seu e-mail, com comparativo de mercado, para conquistar o proprietário.</span><em>Pedir avaliação →</em></a>
 <a class="etapa" id="lk-rev" href="https://form.jotform.com/263536380614054"><span class="n">2</span><small>Imóvel anunciado pela R2</small><b>Pedir revista e kit de redes sociais</b><span>Cole o link do imóvel no site da R2 (r2imoveisdf.com.br) e receba por e-mail, em poucos minutos, a revista do imóvel e o kit: carrossel, post, stories, reels e legendas.</span><em>Pedir revista e kit →</em></a>
 </div>
+
+<section id="hist" hidden>
+<h2>Seus pedidos</h2>
+<div class="ped" id="ped"></div>
+<p class="mini" style="margin-top:10px">Mostra os 10 últimos pedidos feitos com o seu e-mail. As avaliações vão aparecer aqui em breve.</p>
+</section>
 
 <h2>Exemplos e novidades</h2>
 <div class="lista">
@@ -118,7 +139,39 @@ $('m-edit').onclick=()=>{if(d){$('m-nome').value=d.nome;$('m-creci').value=d.cre
 const p=new URLSearchParams(location.search);
 if(p.get('nome')&&p.get('email')){d={nome:p.get('nome'),creci:p.get('creci')||'',whats:p.get('whats')||'',email:p.get('email')};
   try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}history.replaceState(null,'',location.pathname)}
+// aviso depois de enviar um pedido (o formulário volta para cá com ?enviado=)
+const env=p.get('enviado');
+if(env){const av={revista:['Pedido de revista enviado!','Em poucos minutos a revista e o kit chegam no seu e-mail. Se não aparecer, confira o Spam e a aba Promoções.'],
+  avaliacao:['Pedido de avaliação enviado!','O laudo de avaliação chega no seu e-mail. Se não aparecer, confira o Spam e a aba Promoções.']}[env];
+  if(av){$('av-t').textContent=av[0];$('av-p').textContent=av[1];$('aviso').hidden=false}
+  history.replaceState(null,'',location.pathname)}
 aplicar();
+// seus pedidos: os 10 últimos feitos com o e-mail salvo neste aparelho
+async function historico(){
+  if(!d||!d.email||!(window.crypto&&crypto.subtle))return;
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(d.email.trim().toLowerCase()));
+  const ch=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,12);
+  let lista=[];try{lista=await (await fetch('ferramentas/pedidos.json?v='+Date.now(),{cache:'no-store'})).json()}catch(e){return}
+  const vistos=new Set(),meus=[];
+  for(const r of lista.slice().reverse()){
+    if(r.corretor!==ch||!r.slug||vistos.has(r.slug))continue;
+    if(!/^enviado|^publicado|andamento|tentar/.test(r.status||''))continue;
+    vistos.add(r.slug);meus.push(r);if(meus.length>=10)break}
+  const box=$('ped');box.textContent='';$('hist').hidden=false;
+  if(!meus.length){box.innerHTML='<p class="vazio">Seus pedidos de revista e kit vão aparecer aqui.</p>';return}
+  for(const r of meus){
+    const el=document.createElement('div');el.className='pi';
+    const tx=document.createElement('div');tx.className='tx';
+    const nb=document.createElement('b');nb.textContent=r.nome||r.slug.replace(/-/g,' ');
+    const dt=document.createElement('span');const [a,m,di]=(r.data||'').split('-');dt.textContent='Revista e kit · '+(di?di+'/'+m+'/'+a:'');
+    tx.append(nb,dt);el.append(tx);
+    if(/andamento|tentar/.test(r.status)){const s=document.createElement('span');s.className='prod';s.textContent='Em produção…';el.append(s)}
+    else{for(const [rot,url,cl] of [['Revista','revista/'+r.slug+'/',''],['Kit','kit/'+r.slug+'/','k']]){
+      const l=document.createElement('a');l.href=url;l.textContent=rot;if(cl)l.className=cl;el.append(l)}}
+    box.append(el)}
+}
+historico();
+$('m-form').addEventListener('submit',()=>setTimeout(historico,50));
 }
 </script>
 </body>

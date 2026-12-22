@@ -3,7 +3,9 @@
   "id": "6736133249122629408",
   "slug": "quattro-mirante",
   "data": "2026-12-20",
-  "status": "enviado (teste)"
+  "status": "enviado (teste)",
+  "nome": "Quattro Mirante",
+  "tipo": "revista"
  },
  {
   "id": "6736164139222099505",
@@ -27,7 +29,9 @@
   "id": "6736231219229322836",
   "slug": "casa-park-way",
   "data": "2026-12-21",
-  "status": "enviado"
+  "status": "enviado",
+  "nome": "Casa Park Way",
+  "tipo": "revista"
  },
  {
   "id": "teste-202612211223",
@@ -36,7 +40,9 @@
   "status": "publicado, e-mail não saiu",
   "tentativas": 1,
   "codigo": "AP1319_RRIMB",
-  "corretor": "198f08a61e27"
+  "corretor": "198f08a61e27",
+  "nome": "Apartamento Ilha Bela",
+  "tipo": "revista"
  },
  {
   "id": "teste-202612211228",
@@ -45,7 +51,9 @@
   "status": "publicado, e-mail não saiu",
   "tentativas": 1,
   "codigo": "AP1319_RRIMB",
-  "corretor": "198f08a61e27"
+  "corretor": "198f08a61e27",
+  "nome": "Apartamento Ilha Bela",
+  "tipo": "revista"
  },
  {
   "id": "6736709048318816430",
@@ -60,7 +68,9 @@
   "status": "enviado",
   "tentativas": 1,
   "codigo": "CA0073_RRIMB",
-  "corretor": "16f9fda60540"
+  "corretor": "16f9fda60540",
+  "nome": "Casa Quadra 12 Park Way",
+  "tipo": "revista"
  },
  {
   "id": "6736830118312637142",
@@ -69,7 +79,9 @@
   "status": "enviado",
   "tentativas": 1,
   "codigo": "CA0073_RRIMB",
-  "corretor": "16f9fda60540"
+  "corretor": "16f9fda60540",
+  "nome": "Casa Quadra 12 Park Way",
+  "tipo": "revista"
  },
  {
   "id": "6737733168312166759",
@@ -78,7 +90,9 @@
   "status": "enviado",
   "tentativas": 1,
   "codigo": "CA0073_RRIMB",
-  "corretor": "16f9fda60540"
+  "corretor": "16f9fda60540",
+  "nome": "Casa Quadra 12 Park Way",
+  "tipo": "revista"
  },
  {
   "id": "6737743638317228338",
@@ -87,7 +101,9 @@
   "status": "enviado",
   "tentativas": 1,
   "codigo": "CA1385_RRIMB",
-  "corretor": "16f9fda60540"
+  "corretor": "16f9fda60540",
+  "nome": "Casa Arniqueira",
+  "tipo": "revista"
  },
  {
   "id": "6737847588311773578",
@@ -96,6 +112,8 @@
   "status": "enviado",
   "tentativas": 1,
   "codigo": "AP0378_RRIMB",
-  "corretor": "16f9fda60540"
+  "corretor": "16f9fda60540",
+  "nome": "Apartamento Sabiá",
+  "tipo": "revista"
  }
 ]
